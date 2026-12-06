@@ -1,4 +1,4 @@
-package org.example.luteria.model;
+package org.example.luteria.model.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

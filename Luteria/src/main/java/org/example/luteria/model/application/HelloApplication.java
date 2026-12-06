@@ -1,4 +1,4 @@
-package org.example.luteria.model;
+package org.example.luteria.model.application;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
