@@ -20,6 +20,8 @@ public class Validaciones {
     public static final DateTimeFormatter ENTRADA = DateTimeFormatter.ofPattern("d/M/uuuu").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter SALIDA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
+    private static final Pattern codigo = Pattern.compile("^LDT-\\d{2}-\\d{4}$");
+
     public static void validarTexto(String valor, String campo){
         if (valor == null || valor.trim().isBlank()){
             throw new IllegalArgumentException("El campo " + campo + " es obligatorio, se debe de completar antes de guardar");
@@ -70,7 +72,6 @@ public class Validaciones {
         if (!EMAIL.matcher(correo.trim()).matches()){
             throw new IllegalArgumentException("correo invalido");
         }
-
     }
 
     public static String validarFecha(String fecha){
@@ -83,5 +84,16 @@ public class Validaciones {
         }catch (DateTimeParseException e){
             throw new IllegalArgumentException("la fecha es invalida");
         }
+    }
+
+
+    public static String validarCodigo(String valor){
+        validarTexto(valor, "código");
+
+        String valorLimpio = valor.trim().toUpperCase();
+        if (!codigo.matcher(valorLimpio).matches()){
+            throw new IllegalArgumentException("El código debe tener formato LDT-AA-NNNN, por ejemplo LDT-26-0014");
+        }
+        return valorLimpio;
     }
 }
