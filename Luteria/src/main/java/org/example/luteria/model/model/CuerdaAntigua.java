@@ -1,5 +1,7 @@
 package org.example.luteria.model.model;
 
+import org.example.luteria.model.utils.Validaciones;
+
 public class CuerdaAntigua extends Instrumento{
     private static final int COSTO_BASE = 150000;
     private static final int VALOR_MINUTO = 700;
@@ -22,9 +24,8 @@ public class CuerdaAntigua extends Instrumento{
     }
 
     public void setEncordado(String encordado) {
-        if (encordado == null || encordado.isBlank()){
-            throw new IllegalArgumentException("Encordado no puede estar vació");
-        }
+        Validaciones.validarTexto(encordado,"encordado");
+
         String tipo = encordado.trim().toLowerCase();
         if (!tipo.equals("tripa") && !tipo.equals("nylon") && !tipo.equals("acero")){
             throw new IllegalArgumentException("debe ser entre nylon,tripa o acero ");
@@ -37,9 +38,7 @@ public class CuerdaAntigua extends Instrumento{
     }
 
     public void setNumCuerdas(int numCuerdas) {
-        if (numCuerdas < 4 || numCuerdas > 12){
-            throw new IllegalArgumentException("El numero de cuerdas no puede ser menor a 4 o mayor a 12");
-        }
+        Validaciones.validarRango(numCuerdas,4,12,"numero de cuerdas");
         this.numCuerdas = numCuerdas;
     }
 

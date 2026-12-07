@@ -1,5 +1,7 @@
 package org.example.luteria.model.model;
 
+import org.example.luteria.model.utils.Validaciones;
+
 public class PercusionAntigua extends Instrumento{
     private static final int COSTO_BASE = 100000;
     private static final int VALOR_MINUTO = 600;
@@ -22,9 +24,8 @@ public class PercusionAntigua extends Instrumento{
     }
 
     public void setTipoParche(String tipoParche) {
-        if (tipoParche == null || tipoParche.isBlank()){
-            throw new IllegalArgumentException("Tipo de parche no puede estar vació");
-        }
+        Validaciones.validarTexto(tipoParche,"tipo de parche");
+
         String parche = tipoParche.trim().toLowerCase();
         if (!parche.equals("cuero natural") && !parche.equals("piel sintetica") && !parche.equals("membrana mixta")){
             throw new IllegalArgumentException("El tipo de parche debe ser cuero natural, piel sintetica o membrana mixta");
@@ -37,9 +38,7 @@ public class PercusionAntigua extends Instrumento{
     }
 
     public void setDiametroCm(int diametroCm) {
-        if (diametroCm < 20 || diametroCm > 80){
-            throw new IllegalArgumentException("el diámetro debe ser mayor a 20 y menor a 80");
-        }
+        Validaciones.validarRango(diametroCm,20,80,"diámetro");
         this.diametroCm = diametroCm;
     }
 
@@ -53,7 +52,7 @@ public class PercusionAntigua extends Instrumento{
 
     @Override
     public String obtenerResumenTecnico() {
-        return "Tipo de instrumento: Percusion antigua"+
+        return "Tipo de instrumento: Percusión antigua"+
                 "\nNombre: "+getNombre()+"\nMarca: "+getMarca()+"\nAño fabricación: "+getAnioFabricacion()+
                 "\nGrado de deterioro: "+getGradoDeterioro()+"\nFecha de ingreso: "+getFechaIngreso()+"\nEstado: "+getEstado()+
                 "\nTipo de parche: "+getTipoParche()+"\nDiámetro: "+getDiametroCm();

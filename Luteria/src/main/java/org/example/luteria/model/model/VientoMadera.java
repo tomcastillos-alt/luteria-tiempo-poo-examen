@@ -1,5 +1,7 @@
 package org.example.luteria.model.model;
 
+import org.example.luteria.model.utils.Validaciones;
+
 public class VientoMadera extends Instrumento{
     private static final int COSTO_BASE = 220000;
     private static final int VALOR_MINUTO = 950;
@@ -21,9 +23,8 @@ public class VientoMadera extends Instrumento{
     }
 
     public void setSisteLlave(String sisteLlave) {
-        if (sisteLlave == null || sisteLlave.isBlank()){
-            throw new IllegalArgumentException("El sistema de llava no puede estar vacio");
-        }
+        Validaciones.validarTexto(sisteLlave,"sistema de llave");
+
         String sistema = sisteLlave.trim().toLowerCase();
         if (!sistema.equals("boehm") && !sistema.equals("aleman") && !sistema.equals("simple")){
             throw new IllegalArgumentException("el sistema de llave debe ser boehm, aleman o simple");
@@ -36,9 +37,7 @@ public class VientoMadera extends Instrumento{
     }
 
     public void setNumLlave(int numLlave) {
-        if (numLlave < 0 || numLlave > 25){
-            throw new IllegalArgumentException("el numero de llave debe ser mayor a 0 y menor a 25");
-        }
+        Validaciones.validarRango(numLlave,0,25,"numero de llave");
         this.numLlave = numLlave;
     }
 
