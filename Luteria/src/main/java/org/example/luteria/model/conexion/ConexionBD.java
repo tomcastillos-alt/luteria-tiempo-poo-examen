@@ -8,7 +8,7 @@ public class ConexionBD {
 
     private static final String URL = "jdbc:mysql://localhost:3306/luteria";
     private static final String USER = "root";
-    private static final String PASS = "";
+    private static final String PASS = ""; ///Esto es temporal, no te asustes <3
 
 
     private ConexionBD(){}
