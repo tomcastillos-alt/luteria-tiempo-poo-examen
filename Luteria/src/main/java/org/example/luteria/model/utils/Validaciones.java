@@ -1,7 +1,6 @@
 package org.example.luteria.model.utils;
 
 
-import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -95,5 +94,30 @@ public class Validaciones {
             throw new IllegalArgumentException("El código debe tener formato LDT-AA-NNNN, por ejemplo LDT-26-0014");
         }
         return valorLimpio;
+    }
+
+    private static int configurarEstado(String estado){
+        validarTexto(estado, "estado");
+
+        return switch (estado.trim().toUpperCase()) {
+            case "INGRESADO A DIAGNÓSTICO"   -> 1;
+            case "EN RESTAURACIÓN ARTESANAL" -> 2;
+            case "EN AFINACIÓN Y PRUEBAS"    -> 3;
+            case "DEVUELTO AL CUSTODIO"      -> 4;
+            default -> throw new IllegalArgumentException("estado desconocido: "+ estado);
+        };
+    }
+
+    public static void validarEstado(String estadoActual, String estadoNuevo){
+        int actual = configurarEstado(estadoActual);
+        int nuevo = configurarEstado(estadoNuevo);
+
+        if (nuevo < actual ){
+            throw new IllegalArgumentException("no puedes volver de estado "+ estadoActual+ " a "+ estadoNuevo);
+        }
+
+        if (nuevo > actual + 1){
+            throw new IllegalArgumentException("no se puede saltar fases, solo puedes avanzar al siguiente");
+        }
     }
 }

@@ -9,7 +9,7 @@ public abstract class Instrumento implements Restaurable {
     private int anioFabricacion; // 1700 a 2026
     private int gradoDeterioro; // 1 A 5
     private String fechaIngreso; // YY/MM/AAAA
-    private String estado;
+    private String estado = "INGRESADO A DIAGNÓSTICO";
     private String rutCliente;
 
     protected Instrumento(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente) {
@@ -76,9 +76,9 @@ public abstract class Instrumento implements Restaurable {
         return estado;
     }
 
-    public void setEstado(String estado) {
-        Validaciones.validarTexto(estado,"estado");
-        this.estado = estado;
+    public void setEstado(String nuevoEstado) {
+        Validaciones.validarEstado(this.estado,nuevoEstado);
+        this.estado = nuevoEstado.trim().toUpperCase();
     }
 
     public String getRutCliente() {
