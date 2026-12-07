@@ -12,8 +12,8 @@ public class VientoMadera extends Instrumento{
 
     public VientoMadera(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String sisteLlave, int numLlave) {
         super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
-        this.sisteLlave = sisteLlave;
-        this.numLlave = numLlave;
+        setSisteLlave(sisteLlave);
+        setNumLlave(numLlave);
     }
 
     public String getSisteLlave() {
@@ -45,8 +45,8 @@ public class VientoMadera extends Instrumento{
     @Override
     public int calcularCostoRestauracion() {
         int a = getAntiguedad();
-        int b = getGradoDeterioro();
-        return COSTO_BASE + (a*FACTOR_ANTIGUEDAD)+(b*FACTOR_DETERIORO)+(MINUTO*VALOR_MINUTO);
+        int d = getGradoDeterioro();
+        return COSTO_BASE + (a*FACTOR_ANTIGUEDAD)+(d*FACTOR_DETERIORO)+(MINUTO*VALOR_MINUTO);
     }
 
     @Override
