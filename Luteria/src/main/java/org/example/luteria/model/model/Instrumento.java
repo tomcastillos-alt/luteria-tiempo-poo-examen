@@ -1,5 +1,7 @@
 package org.example.luteria.model.model;
 
+import org.example.luteria.model.utils.Validaciones;
+
 public abstract class Instrumento implements Restaurable {
     private String codigo;
     private String nombre;
@@ -38,9 +40,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setNombre(String nombre) {
-        if ( nombre == null ||nombre.isBlank()){
-            throw new IllegalArgumentException("el nombre no puede estar vacío");
-        }
+        Validaciones.validarTexto(nombre,"nombre");
         this.nombre = nombre;
     }
 
@@ -49,9 +49,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setMarca(String marca) {
-        if ( marca == null ||marca.isBlank()){
-            throw new IllegalArgumentException("el marca no puede estar vacío");
-        }
+        Validaciones.validarTexto(marca,"marca");
         this.marca = marca;
     }
 
@@ -60,12 +58,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setAnioFabricacion(int anioFabricacion) {
-        if ( anioFabricacion == 0 ){
-            throw new IllegalArgumentException("el año de fabricación no puede estar vacío");
-        }
-        if (anioFabricacion < 1700 || anioFabricacion > 2026){
-            throw new IllegalArgumentException("El año de fabricación no puede ser menor a 1700 o mayor a 2026");
-        }
+        Validaciones.validarAnio(anioFabricacion);
         this.anioFabricacion = anioFabricacion;
     }
 
@@ -74,12 +67,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setGradoDeterioro(int gradoDeterioro) {
-        if (gradoDeterioro == 0){
-            throw new IllegalArgumentException("El grado de deterioro no puede estar vació");
-        }
-        if (gradoDeterioro < 1 || gradoDeterioro > 5){
-            throw new IllegalArgumentException("El grado de deterioro no puede ser menor a 1 o mayor que 5");
-        }
+        Validaciones.validarDeterioro(gradoDeterioro);
         this.gradoDeterioro = gradoDeterioro;
     }
 
@@ -88,10 +76,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setFechaIngreso(String fechaIngreso) {
-        if (fechaIngreso == null || fechaIngreso.isBlank()){
-            throw new IllegalArgumentException("Fecha de ingreso no puede estar vacío");
-        }
-        this.fechaIngreso = fechaIngreso;
+        this.fechaIngreso = Validaciones.validarFecha(fechaIngreso);
     }
 
     public String getEstado() {
@@ -99,9 +84,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setEstado(String estado) {
-        if (estado == null || estado.isBlank()){
-            throw new IllegalArgumentException("El estado no puede estar vació");
-        }
+        Validaciones.validarTexto(estado,"estado");
         this.estado = estado;
     }
 
@@ -110,10 +93,7 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public void setRutCliente(String rutCliente) {
-        if (rutCliente == null || rutCliente.isBlank()){
-            throw new IllegalArgumentException("El rut no puede estar vació");
-        }
-        this.rutCliente = rutCliente;
+        this.rutCliente = Validaciones.validarRut(rutCliente);
     }
 
     public int getAntiguedad(){

@@ -1,6 +1,8 @@
 package org.example.luteria.model.model;
 
-public class cuerdaAntigua extends Instrumento{
+import org.example.luteria.model.utils.Validaciones;
+
+public class CuerdaAntigua extends Instrumento{
     private static final int COSTO_BASE = 150000;
     private static final int VALOR_MINUTO = 700;
     private static final int FACTOR_ANTIGUEDAD = 1500;
@@ -10,25 +12,25 @@ public class cuerdaAntigua extends Instrumento{
     private String encordado; // (tripa, nylon,acero)
     private int numCuerdas; // 4 a 12
 
-    public cuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String encordado, int numCuerdas) {
+    public CuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String encordado, int numCuerdas) {
         super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
         setEncordado(encordado);
         setNumCuerdas(numCuerdas);
     }
+
 
     public String getEncordado() {
         return encordado;
     }
 
     public void setEncordado(String encordado) {
-        if (encordado == null || encordado.isBlank()){
-            throw new IllegalArgumentException("Encordado no puede estar vació");
-        }
+        Validaciones.validarTexto(encordado,"encordado");
 
-        if (!encordado.equals("tripa") && !encordado.equals("nylon") && !encordado.equals("acero")){
+        String tipo = encordado.trim().toLowerCase();
+        if (!tipo.equals("tripa") && !tipo.equals("nylon") && !tipo.equals("acero")){
             throw new IllegalArgumentException("debe ser entre nylon,tripa o acero ");
         }
-        this.encordado = encordado;
+        this.encordado = tipo;
     }
 
     public int getNumCuerdas() {
@@ -36,12 +38,7 @@ public class cuerdaAntigua extends Instrumento{
     }
 
     public void setNumCuerdas(int numCuerdas) {
-        if (numCuerdas == 0){
-            throw new IllegalArgumentException("el numero de cuerdas no puede estar vacío");
-        }
-        if (numCuerdas < 4 || numCuerdas > 12){
-            throw new IllegalArgumentException("El numero de cuerdas no puede ser menor a 4 o mayor a 12");
-        }
+        Validaciones.validarRango(numCuerdas,4,12,"numero de cuerdas");
         this.numCuerdas = numCuerdas;
     }
 
@@ -50,7 +47,7 @@ public class cuerdaAntigua extends Instrumento{
     public int calcularCostoRestauracion() {
         int a = getAntiguedad();
         int d = getGradoDeterioro();
-        return COSTO_BASE + (a*FACTOR_ANTIGUEDAD*d)+(MINUTO+VALOR_MINUTO);
+        return COSTO_BASE + (a*FACTOR_ANTIGUEDAD*d)+(MINUTO*VALOR_MINUTO);
     }
 
     @Override
