@@ -1,16 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.luteria.model.controller.MainController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="601.0" prefWidth="1027.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+   <center>
+      <TabPane fx:id="tabPanePrincipal" prefHeight="602.0" prefWidth="674.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+        <tabs>
+          <Tab fx:id="tabPanelPrincipal" text="1. Panel de Instrumentos">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            </content>
+          </Tab>
+          <Tab fx:id="tabRegistrarInstrumento" text="2. Registrar Instrumento">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            </content>
+          </Tab>
+            <Tab fx:id="tabGestionClientes" text="3. Gestión de Clientes">
+               <content>
+                  <VBox prefHeight="200.0" prefWidth="100.0" snapToPixel="false" spacing="12.0">
+                     <padding>
+                        <Insets top="16.0" />
+                     </padding>
+                     <children>
+                        <Label prefHeight="17.0" prefWidth="292.0" text="Nuevo cliente custodio" textAlignment="CENTER" />
+                        <VBox pickOnBounds="false" prefHeight="160.0" prefWidth="846.0">
+                           <children>
+                              <GridPane alignment="TOP_CENTER" prefHeight="198.0" prefWidth="846.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="289.2000274658203" minWidth="10.0" prefWidth="289.2000274658203" />
+                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="524.4000244140625" minWidth="10.0" prefWidth="425.59997253417964" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                 <children>
+                                    <Label text="RUT:" />
+                                    <Label text="Teléfono:" GridPane.rowIndex="1" />
+                                    <Label text="Nombre Completo:" GridPane.rowIndex="2" />
+                                    <Label text="Correo Electrónico:" GridPane.rowIndex="3" />
+                                    <Label text="Dirección:" GridPane.rowIndex="4" />
+                                    <TextField fx:id="txtRutCliente" GridPane.columnIndex="1" />
+                                    <TextField fx:id="txtTelefonoCliente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtNombreCompleto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                        <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label fx:id="lblMensajeCliente" snapToPixel="false" text="Label" />
+                              <Button fx:id="btnGuardarYRegistrarInstrumento" mnemonicParsing="false" text="Guardar y Registrar Instrumento" />
+                              <Button fx:id="btnGuardarCliente" mnemonicParsing="false" text="Guardar Cliente" />
+                              <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar" />
+                           </children>
+                        </HBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label prefHeight="18.0" prefWidth="212.0" text="Clientes Registrados:" />
+                                    <Label fx:id="lblTotalClientes" text="Total: 0 clientes" />
+                                 </children>
+                              </HBox>
+                              <TableView prefHeight="200.0" prefWidth="200.0">
+                                <columns>
+                                  <TableColumn fx:id="colClienteNombre" prefWidth="154.3999908566475" text="Nombre" />
+                                  <TableColumn fx:id="colClienteRut" prefWidth="207.9999542236328" text="RUT" />
+                                    <TableColumn fx:id="colClienteTel" prefWidth="172.00006103515625" text="Teléfono" />
+                                    <TableColumn fx:id="colClienteCorreo" prefWidth="233.5999755859375" text="Correo" />
+                                    <TableColumn fx:id="colClienteDir" prefWidth="259.20001220703125" text="Dirección" />
+                                </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="lblTituloHistorial" prefHeight="18.0" prefWidth="259.0" text="HISTORIAL DE INSTRUMENTOS DE: " />
+                                    <Label fx:id="lblTotalPiezas" prefHeight="18.0" prefWidth="166.0" text="Total Piezas: " />
+                                    <Label fx:id="lblActivasTaller" prefHeight="18.0" prefWidth="214.0" text="Activas en el taller: " />
+                                    <Label fx:id="lblTotalInvertido" text="Total Invertido: " />
+                                 </children>
+                              </HBox>
+                              <TableView prefHeight="200.0" prefWidth="200.0">
+                                <columns>
+                                  <TableColumn fx:id="colHistCodigo" prefWidth="138.40001833438873" text="Código" />
+                                  <TableColumn fx:id="colHistInstrumento" prefWidth="120.79995727539062" text="Instrumento" />
+                                    <TableColumn fx:id="colHistTipo" prefWidth="174.39999389648438" text="Tipo" />
+                                    <TableColumn fx:id="colHistFecha" prefWidth="179.20004272460938" text="Fecha Ingreso" />
+                                    <TableColumn fx:id="colHistEstado" prefWidth="232.79998779296875" text="Estado" />
+                                    <TableColumn fx:id="colHistCosto" prefWidth="186.4000244140625" text="Costo" />
+                                </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

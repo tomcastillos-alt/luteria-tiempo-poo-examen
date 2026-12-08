@@ -1,7 +1,6 @@
 package org.example.luteria.model.utils;
 
 
-import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -19,6 +18,8 @@ public class Validaciones {
 
     public static final DateTimeFormatter ENTRADA = DateTimeFormatter.ofPattern("d/M/uuuu").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter SALIDA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    private static final Pattern codigo = Pattern.compile("^LDT-\\d{2}-\\d{4}$");
 
     public static void validarTexto(String valor, String campo){
         if (valor == null || valor.trim().isBlank()){
@@ -70,7 +71,6 @@ public class Validaciones {
         if (!EMAIL.matcher(correo.trim()).matches()){
             throw new IllegalArgumentException("correo invalido");
         }
-
     }
 
     public static String validarFecha(String fecha){
@@ -84,4 +84,41 @@ public class Validaciones {
             throw new IllegalArgumentException("la fecha es invalida");
         }
     }
+
+
+    public static String validarCodigo(String valor){
+        validarTexto(valor, "código");
+
+        String valorLimpio = valor.trim().toUpperCase();
+        if (!codigo.matcher(valorLimpio).matches()){
+            throw new IllegalArgumentException("El código debe tener formato LDT-AA-NNNN, por ejemplo LDT-26-0014");
+        }
+        return valorLimpio;
+    }
+
+    private static int configurarEstado(String estado){
+        validarTexto(estado, "estado");
+
+        return switch (estado.trim().toUpperCase()) {
+            case "INGRESADO A DIAGNÓSTICO"   -> 1;
+            case "EN RESTAURACIÓN ARTESANAL" -> 2;
+            case "EN AFINACIÓN Y PRUEBAS"    -> 3;
+            case "DEVUELTO AL CUSTODIO"      -> 4;
+            default -> throw new IllegalArgumentException("estado desconocido: "+ estado);
+        };
+    }
+
+    public static void validarEstado(String estadoActual, String estadoNuevo){
+        int actual = configurarEstado(estadoActual);
+        int nuevo = configurarEstado(estadoNuevo);
+
+        if (nuevo < actual ){
+            throw new IllegalArgumentException("no puedes volver de estado "+ estadoActual+ " a "+ estadoNuevo);
+        }
+
+        if (nuevo > actual + 1){
+            throw new IllegalArgumentException("no se puede saltar fases, solo puedes avanzar al siguiente");
+        }
+    }
+    ///me equivoqué en el commit lmao
 }
