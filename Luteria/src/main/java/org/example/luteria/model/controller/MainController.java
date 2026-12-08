@@ -3,7 +3,9 @@ package org.example.luteria.model.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.Spinner;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
@@ -12,13 +14,22 @@ import javafx.scene.control.TextField;
 public class MainController {
 
     @FXML
+    private Button btnAgregarCliente;
+
+    @FXML
     private Button btnAvanzarEstado;
+
+    @FXML
+    private Button btnCalcularPresupuesto;
 
     @FXML
     private Button btnEliminarInstrumento;
 
     @FXML
     private Button btnGuardarCliente;
+
+    @FXML
+    private Button btnGuardarInstrumento;
 
     @FXML
     private Button btnGuardarYRegistrarInstrumento;
@@ -30,6 +41,9 @@ public class MainController {
     private Button btnLimpiarFiltros;
 
     @FXML
+    private Button btnLimpiarFormulario;
+
+    @FXML
     private Button btnVerResumen;
 
     @FXML
@@ -37,6 +51,21 @@ public class MainController {
 
     @FXML
     private ComboBox<?> cmbFiltroTipo;
+
+    @FXML
+    private ComboBox<?> cmbSelCliente;
+
+    @FXML
+    private ComboBox<?> cmbSistemaLlaves;
+
+    @FXML
+    private ComboBox<?> cmbTipoEncordado;
+
+    @FXML
+    private ComboBox<?> cmbTipoInstrumento;
+
+    @FXML
+    private ComboBox<?> cmbTipoParche;
 
     @FXML
     private TableColumn<?, ?> colClienteCorreo;
@@ -99,6 +128,9 @@ public class MainController {
     private Label lblContadorTabla;
 
     @FXML
+    private Label lblCostoEstimado;
+
+    @FXML
     private Label lblCupoCuerda;
 
     @FXML
@@ -109,6 +141,9 @@ public class MainController {
 
     @FXML
     private Label lblMensajeCliente;
+
+    @FXML
+    private Label lblMensajeInstrumento;
 
     @FXML
     private Label lblTituloHistorial;
@@ -123,6 +158,9 @@ public class MainController {
     private Label lblTotalPiezas;
 
     @FXML
+    private Spinner<?> spnGradoDeterioro;
+
+    @FXML
     private Tab tabGestionClientes;
 
     @FXML
@@ -135,16 +173,40 @@ public class MainController {
     private Tab tabRegistrarInstrumento;
 
     @FXML
+    private TextField txtAnioFabricacion;
+
+    @FXML
     private TextField txtBuscarInstrumento;
+
+    @FXML
+    private TextField txtCodigoRestauracion;
 
     @FXML
     private TextField txtCorreo;
 
     @FXML
+    private TextField txtDiametroParche;
+
+    @FXML
     private TextField txtDireccion;
 
     @FXML
+    private DatePicker txtFechaIngreso;
+
+    @FXML
+    private TextField txtMarca;
+
+    @FXML
     private TextField txtNombreCompleto;
+
+    @FXML
+    private TextField txtNombreInstrumento;
+
+    @FXML
+    private TextField txtNumeroCuerdas;
+
+    @FXML
+    private TextField txtNumeroLlaves;
 
     @FXML
     private TextField txtRutCliente;
