@@ -120,4 +120,5 @@ public class Validaciones {
             throw new IllegalArgumentException("no se puede saltar fases, solo puedes avanzar al siguiente");
         }
     }
+    ///me equivoqué en el commit lmao
 }
