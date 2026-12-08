@@ -1,11 +1,8 @@
 package org.example.luteria.model.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.paint.Color;
-
-import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -15,6 +12,12 @@ import javafx.scene.control.TextField;
 public class MainController {
 
     @FXML
+    private Button btnAvanzarEstado;
+
+    @FXML
+    private Button btnEliminarInstrumento;
+
+    @FXML
     private Button btnGuardarCliente;
 
     @FXML
@@ -22,6 +25,18 @@ public class MainController {
 
     @FXML
     private Button btnLimpiarCliente;
+
+    @FXML
+    private Button btnLimpiarFiltros;
+
+    @FXML
+    private Button btnVerResumen;
+
+    @FXML
+    private ComboBox<?> cmbFiltroEstado;
+
+    @FXML
+    private ComboBox<?> cmbFiltroTipo;
 
     @FXML
     private TableColumn<?, ?> colClienteCorreo;
@@ -37,6 +52,18 @@ public class MainController {
 
     @FXML
     private TableColumn<?, ?> colClienteTel;
+
+    @FXML
+    private TableColumn<?, ?> colCodigo;
+
+    @FXML
+    private TableColumn<?, ?> colCosto;
+
+    @FXML
+    private TableColumn<?, ?> colEstado;
+
+    @FXML
+    private TableColumn<?, ?> colFechaIngreso;
 
     @FXML
     private TableColumn<?, ?> colHistCodigo;
@@ -57,7 +84,28 @@ public class MainController {
     private TableColumn<?, ?> colHistTipo;
 
     @FXML
+    private TableColumn<?, ?> colInstumento;
+
+    @FXML
+    private TableColumn<?, ?> colRutCustodio;
+
+    @FXML
+    private TableColumn<?, ?> colTipo;
+
+    @FXML
     private Label lblActivasTaller;
+
+    @FXML
+    private Label lblContadorTabla;
+
+    @FXML
+    private Label lblCupoCuerda;
+
+    @FXML
+    private Label lblCupoPercusion;
+
+    @FXML
+    private Label lblCupoViento;
 
     @FXML
     private Label lblMensajeCliente;
@@ -87,6 +135,9 @@ public class MainController {
     private Tab tabRegistrarInstrumento;
 
     @FXML
+    private TextField txtBuscarInstrumento;
+
+    @FXML
     private TextField txtCorreo;
 
     @FXML
@@ -100,7 +151,6 @@ public class MainController {
 
     @FXML
     private TextField txtTelefonoCliente;
-
 
 
     public void mensaje(String mensaje, boolean esError){
