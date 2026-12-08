@@ -19,9 +19,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-
-<?import javafx.scene.layout.AnchorPane?>
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="601.0" prefWidth="1027.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="631.0" prefWidth="1027.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
    <center>
       <TabPane fx:id="tabPanePrincipal" prefHeight="602.0" prefWidth="674.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -60,16 +58,19 @@
                                     <Label fx:id="lblContadorTabla" text="MOSTRANDO 0 INSTRUMENTOS" />
                                  </children>
                               </HBox>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView prefHeight="203.0" prefWidth="1040.0">
                                 <columns>
                                   <TableColumn fx:id="colCodigo" prefWidth="138.3999908566475" text="Código" />
-                                  <TableColumn fx:id="colInstumento" prefWidth="116.80006408691406" text="Instrumento" />
-                                    <TableColumn fx:id="colTipo" prefWidth="120.79998779296875" text="Tipo" />
+                                  <TableColumn fx:id="colInstumento" prefWidth="137.86666870117188" text="Instrumento" />
+                                    <TableColumn fx:id="colTipo" prefWidth="100.5333251953125" text="Tipo" />
                                     <TableColumn fx:id="colRutCustodio" prefWidth="149.60003662109375" text="RUT custodio" />
                                     <TableColumn fx:id="colFechaIngreso" prefWidth="165.60003662109375" text="Ingreso" />
-                                    <TableColumn fx:id="colEstado" prefWidth="187.20001220703125" text="Estado" />
-                                    <TableColumn fx:id="colCosto" prefWidth="152.79986572265625" text="Costo Estimado" />
+                                    <TableColumn fx:id="colEstado" minWidth="5.60003662109375" prefWidth="117.33331298828125" text="Estado" />
+                                    <TableColumn fx:id="colCosto" minWidth="5.60003662109375" prefWidth="172.80001220703127" text="Costo" />
                                 </columns>
+                                 <VBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </VBox.margin>
                               </TableView>
                            </children>
                         </VBox>
@@ -284,6 +285,9 @@
                            </children>
                         </VBox>
                      </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
                   </VBox>
                </content>
           </Tab>
@@ -291,7 +295,7 @@
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0" snapToPixel="false" spacing="12.0">
                      <padding>
-                        <Insets top="16.0" />
+                        <Insets left="10.0" right="10.0" top="10.0" />
                      </padding>
                      <children>
                         <Label prefHeight="17.0" prefWidth="292.0" text="Nuevo cliente custodio" textAlignment="CENTER" />
@@ -345,9 +349,12 @@
                                   <TableColumn fx:id="colClienteNombre" prefWidth="154.3999908566475" text="Nombre" />
                                   <TableColumn fx:id="colClienteRut" prefWidth="207.9999542236328" text="RUT" />
                                     <TableColumn fx:id="colClienteTel" prefWidth="172.00006103515625" text="Teléfono" />
-                                    <TableColumn fx:id="colClienteCorreo" prefWidth="233.5999755859375" text="Correo" />
-                                    <TableColumn fx:id="colClienteDir" prefWidth="259.20001220703125" text="Dirección" />
+                                    <TableColumn fx:id="colClienteCorreo" prefWidth="211.2000732421875" text="Correo" />
+                                    <TableColumn fx:id="colClienteDir" prefWidth="238.40006103515623" text="Dirección" />
                                 </columns>
+                                 <VBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </VBox.margin>
                               </TableView>
                            </children>
                         </VBox>
@@ -367,17 +374,26 @@
                                   <TableColumn fx:id="colHistInstrumento" prefWidth="120.79995727539062" text="Instrumento" />
                                     <TableColumn fx:id="colHistTipo" prefWidth="174.39999389648438" text="Tipo" />
                                     <TableColumn fx:id="colHistFecha" prefWidth="179.20004272460938" text="Fecha Ingreso" />
-                                    <TableColumn fx:id="colHistEstado" prefWidth="232.79998779296875" text="Estado" />
-                                    <TableColumn fx:id="colHistCosto" prefWidth="186.4000244140625" text="Costo" />
+                                    <TableColumn fx:id="colHistEstado" prefWidth="201.86669921875" text="Estado" />
+                                    <TableColumn fx:id="colHistCosto" prefWidth="169.333251953125" text="Costo" />
                                 </columns>
                               </TableView>
                            </children>
+                           <VBox.margin>
+                              <Insets left="10.0" right="10.0" />
+                           </VBox.margin>
                         </VBox>
                      </children>
                   </VBox>
                </content>
             </Tab>
         </tabs>
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="5.0" right="5.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="5.0" />
+         </padding>
       </TabPane>
    </center>
 </BorderPane>
