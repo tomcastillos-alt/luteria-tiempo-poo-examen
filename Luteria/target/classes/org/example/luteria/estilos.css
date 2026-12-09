@@ -1,0 +1,36 @@
+.root{
+    -fx-text-fill: black;
+    -fx-background-color: whitesmoke;
+    -fx-font: sans-serif;
+}
+
+.root:hover{
+    -fx-text-fill: white;
+    -fx-background-color: whitesmoke;
+}
+
+.root-header{
+    -fx-text-fill: white;
+    -fx-background-color: whitesmoke;
+}
+
+.root-header:hover{
+    -fx-text-fill: white;
+    -fx-background-color: whitesmoke;
+}
+
+.root-body{
+    -fx-text-fill: white;
+    -fx-background-color: whitesmoke;
+}
+
+.root-footer{
+    -fx-text-fill: white;
+    -fx-background-color: whitesmoke;
+}
+
+.root-footer:hover{
+    -fx-text-fill: white;
+    -fx-background-color: whitesmoke;
+}
+
