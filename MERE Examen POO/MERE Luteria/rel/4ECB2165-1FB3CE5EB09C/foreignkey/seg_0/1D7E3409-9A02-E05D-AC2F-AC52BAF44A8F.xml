@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="1D7E3409-9A02-E05D-AC2F-AC52BAF44A8F" containerWithKeyObject="6EC56B8B-4105-4475-0E6A-FD32F160FF1C" localFKIndex="93600609-574F-5B54-8203-1523AF4A670F" name="INSTRUMENTO_CLIENTE_FK">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:34:42 UTC</createdTime>
+<generatorID>3DC893BF-F4E5-5FC9-1C39-6624790AFD40</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<referredTableLongName>CLIENTE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>EDE07A13-EBBA-239B-3631-13FDD7C2C85C</referredTableID>
+<keyObject>B91DCF90-890B-B021-165D-1D64A62FAD3B</keyObject>
+<referredKeyID>B91DCF90-890B-B021-165D-1D64A62FAD3B</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>rut_cli</refColNames>
+<transferable>false</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="SER" directorySegmentName="seg_0" id="9D1A3D73-D744-9956-7DA4-2923270E01B6">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:25:30 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<sourcePk>B350CBAE-D5BD-E57B-2347-095C878BF995</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>es un</nameOnSource>
+<nameOnTarget>es de</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>660B491B-DB2B-B7B5-D72E-8E0EBA124952</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>E89E7E0E-5426-C018-4AF8-4F77C21478CF</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

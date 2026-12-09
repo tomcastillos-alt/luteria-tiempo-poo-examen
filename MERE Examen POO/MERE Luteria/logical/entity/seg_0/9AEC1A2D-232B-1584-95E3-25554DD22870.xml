@@ -1,0 +1,99 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="9AEC1A2D-232B-1584-95E3-25554DD22870" name="CLIENTE">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:21:16 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="rut_cli" id="BEF3A05E-6AFA-34EF-718C-163F33F344C4">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:21:46 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>13</dataTypeSize>
+<ownDataTypeParameters>13,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nom_cli" id="0B7DD678-D4F8-697B-CB3D-DC5FB362E185">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:22:13 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tel_cli" id="463862D4-17A7-2FB2-DCC7-3D88B7BF62FB">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:22:32 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="correo_cli" id="F544E76A-9C72-EB01-D0B2-56F52168436F">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:23:44 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="dir_cli" id="B5FDACDF-3294-B111-6C9C-837CAF196626">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:24:03 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="0DB0C5F5-8725-CB66-30A7-8B13CD706AC6" name="CLIENTE PK">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:22:11 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>BEF3A05E-6AFA-34EF-718C-163F33F344C4</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
