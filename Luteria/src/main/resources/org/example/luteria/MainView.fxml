@@ -50,7 +50,7 @@
                                        <HBox.margin>
                                           <Insets right="15.0" />
                                        </HBox.margin></ComboBox>
-                                    <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" text="Limpiar Filtros" />
+                                    <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar Filtros" />
                                  </children>
                                  <opaqueInsets>
                                     <Insets left="5.0" right="5.0" />
@@ -114,8 +114,8 @@
                                       </rowConstraints>
                                        <children>
                                           <Button fx:id="btnVerResumen" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Ver Ficha Técnica" />
-                                          <Button fx:id="btnEliminarInstrumento" mnemonicParsing="false" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar" GridPane.rowIndex="1" />
-                                          <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Avanzar a Siguiente Estado" GridPane.rowIndex="2" />
+                                          <Button fx:id="btnEliminarInstrumentoHistorial" mnemonicParsing="false" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar" GridPane.rowIndex="1" />
+                                          <Button fx:id="btnAvanzarEstadoHistorial" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Avanzar a Siguiente Estado" GridPane.rowIndex="2" />
                                        </children>
                                     </GridPane>
                                  </children>
@@ -408,3 +408,6 @@
       </TabPane>
    </center>
 </BorderPane>
+
+
+
