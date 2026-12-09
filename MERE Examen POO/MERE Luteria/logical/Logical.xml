@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="68A17353-1D6E-78A7-5604-94AAA7FBC5CE" mainViewID="EB20947C-CBEB-01BC-42A6-9D7C06E61DFA">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:20:53 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

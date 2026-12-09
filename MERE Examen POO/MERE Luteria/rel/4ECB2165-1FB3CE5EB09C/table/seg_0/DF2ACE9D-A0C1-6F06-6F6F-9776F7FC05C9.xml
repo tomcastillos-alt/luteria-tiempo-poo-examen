@@ -1,0 +1,77 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="DF2ACE9D-A0C1-6F06-6F6F-9776F7FC05C9" name="ID_TIPO">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:26:15 UTC</createdTime>
+<generatorID>E89E7E0E-5426-C018-4AF8-4F77C21478CF</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_tipo" id="718809B1-F18E-7F74-35BA-0132141051C8">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:26:15 UTC</createdTime>
+<generatorID>7285AD47-49E2-285B-FE9F-A092DE7C7E87</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="descripcion_tipo" id="1FA26934-10EA-DF3E-DC7E-95BC62139868">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:26:15 UTC</createdTime>
+<generatorID>4D404FF0-CA65-358D-50C4-F5CF9082431D</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="INSTRUMENTO_cod_ins" id="0864A7AE-4EB3-555D-D975-DAC9347CF90B">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:26:15 UTC</createdTime>
+<generatorID>B52CEAAF-990A-8956-3FA6-CB842BCC30E6</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="CFCDA106-B627-2A26-9821-E76DA11E26B7" referredColumn="15C837F3-9A49-D193-E1D2-C596EF1E6A9A"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="9F6F2E0B-7115-5443-F281-432FC42FD073" name="ID_TIPO_PK">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:26:15 UTC</createdTime>
+<generatorID>8C858461-0B0A-21A8-BB96-B380F175CAFE</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="718809B1-F18E-7F74-35BA-0132141051C8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5911C29A-8876-C3EF-7CE8-6992ECE2F4DD" name="ID_TIPO_INSTRUMENTO_FK">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 22:26:15 UTC</createdTime>
+<generatorID>9D1A3D73-D744-9956-7DA4-2923270E01B6</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0864A7AE-4EB3-555D-D975-DAC9347CF90B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

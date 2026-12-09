@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.logical.LogicalDesign>
+   <object objectType="Entity" objectID="9AEC1A2D-232B-1584-95E3-25554DD22870" name="CLIENTE" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="68A17353-1D6E-78A7-5604-94AAA7FBC5CE" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Entity" objectID="E89E7E0E-5426-C018-4AF8-4F77C21478CF" name="ID_TIPO" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="68A17353-1D6E-78A7-5604-94AAA7FBC5CE" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Entity" objectID="660B491B-DB2B-B7B5-D72E-8E0EBA124952" name="INSTRUMENTO" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="68A17353-1D6E-78A7-5604-94AAA7FBC5CE" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Relation" objectID="9D1A3D73-D744-9956-7DA4-2923270E01B6" name="SER" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Relation" propertyParentId="68A17353-1D6E-78A7-5604-94AAA7FBC5CE" propertySourceId="660B491B-DB2B-B7B5-D72E-8E0EBA124952" propertyTargetId="E89E7E0E-5426-C018-4AF8-4F77C21478CF"/>
+   <object objectType="Relation" objectID="3DC893BF-F4E5-5FC9-1C39-6624790AFD40" name="TENER" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Relation" propertyParentId="68A17353-1D6E-78A7-5604-94AAA7FBC5CE" propertySourceId="9AEC1A2D-232B-1584-95E3-25554DD22870" propertyTargetId="660B491B-DB2B-B7B5-D72E-8E0EBA124952"/>
+</oracle.dbtools.crest.model.design.logical.LogicalDesign>

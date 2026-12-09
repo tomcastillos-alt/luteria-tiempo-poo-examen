@@ -1,0 +1,224 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="660B491B-DB2B-B7B5-D72E-8E0EBA124952" name="INSTRUMENTO">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:21:09 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="rut_cli" id="3D0F975E-AD35-FB4D-EC53-BA577D4E693F">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:24:17 UTC</createdTime>
+<generatorID>3DC893BF-F4E5-5FC9-1C39-6624790AFD40</generatorID>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>BEF3A05E-6AFA-34EF-718C-163F33F344C4</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>13</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cod_ins" id="1547537A-7AB8-B88A-D89F-70172EA78907">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:24:36 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nom_ins" id="9E9B9D55-D447-9E1B-955F-46281874967A">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:33:12 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="marca_ins" id="A349B689-7C5F-6C9A-D8FC-0BA059E63509">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:25:02 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="anio_fab_ins" id="642873BB-0B53-54B3-AD3E-460D30FBF56F">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:25:21 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,4,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="deterioro_ins" id="A5F0108E-53E0-CD63-5BDE-231D8F379512">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:25:42 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado_ins" id="F7E9B7AF-3087-B59A-7266-2DD65FA90891">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:26:25 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fec_ingreso_ins" id="9C69FD14-339E-2032-604D-D043FBFBFEB4">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:31:52 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="encordado_cuerda_ins" id="A6BD3B22-5F9B-6F72-85ED-DD16D77F3A51">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:27:26 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="num_cuerdas_ins" id="D4496122-F00B-09A4-EA67-3649697F87AB">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:28:01 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo_parche_ins" id="5D0C0DA1-8778-9DEC-D640-5DAA6A4EE1A0">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:28:53 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="diam_perc_ins" id="515431F5-8365-8FF9-7CBF-B8697C7CD01B">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:28:53 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="siste_llave_ins" id="936BDFED-0C71-EDDF-A469-D9F92100C743">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:28:54 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="num_llave_ins" id="9E5A6878-8329-9212-4A6B-F8E6D8315F16">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:28:54 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="B350CBAE-D5BD-E57B-2347-095C878BF995" name="INSTRUMENTO PK">
+<createdBy>ariox</createdBy>
+<createdTime>2026-12-09 21:25:01 UTC</createdTime>
+<ownerDesignName>MERE Luteria</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>1547537A-7AB8-B88A-D89F-70172EA78907</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
