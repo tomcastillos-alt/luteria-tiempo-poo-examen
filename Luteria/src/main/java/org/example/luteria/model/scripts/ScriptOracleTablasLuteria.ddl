@@ -1,5 +1,5 @@
 -- Generado por Oracle SQL Developer Data Modeler 24.3.1.351.0831
---   en:        2026-12-09 18:42:37 CLST
+--   en:        2026-12-09 19:26:30 CLST
 --   sitio:      Oracle Database 21c
 --   tipo:      Oracle Database 21c
 
@@ -9,71 +9,93 @@
 
 -- predefined type, no DDL - XMLTYPE
 
-CREATE TABLE CLIENTE 
-    ( 
-     rut_cli    VARCHAR2 (13)  NOT NULL , 
-     nom_cli    VARCHAR2 (30)  NOT NULL , 
-     tel_cli    NUMBER (9)  NOT NULL , 
-     correo_cli VARCHAR2 (30)  NOT NULL , 
-     dir_cli    VARCHAR2 (50)  NOT NULL 
-    ) 
+CREATE TABLE CLIENTE
+(
+    rut_cli    VARCHAR2 (13)  NOT NULL ,
+    nom_cli    VARCHAR2 (30)  NOT NULL ,
+    tel_cli    NUMBER (9)  NOT NULL ,
+    correo_cli VARCHAR2 (30)  NOT NULL ,
+    dir_cli    VARCHAR2 (50)  NOT NULL
+)
 ;
 
-ALTER TABLE CLIENTE 
+ALTER TABLE CLIENTE
     ADD CONSTRAINT CLIENTE_PK PRIMARY KEY ( rut_cli ) ;
 
-CREATE TABLE INSTRUMENTO 
-    ( 
-     CLIENTE_rut_cli      VARCHAR2 (13) , 
-     cod_ins              VARCHAR2 (30)  NOT NULL , 
-     nom_ins              VARCHAR2 (30)  NOT NULL , 
-     marca_ins            VARCHAR2 (30)  NOT NULL , 
-     anio_fab_ins         NUMBER (4)  NOT NULL , 
-     deterioro_ins        NUMBER (1)  NOT NULL , 
-     estado_ins           VARCHAR2 (30)  NOT NULL , 
-     tipo_ins             NUMBER (1)  NOT NULL , 
-     fec_ingreso_ins      DATE  NOT NULL , 
-     encordado_cuerda_ins NUMBER (1) , 
-     num_cuerdas_ins      NUMBER (2) , 
-     tipo_parche_ins      NUMBER (1) , 
-     diam_perc_ins        NUMBER (2) , 
-     siste_llave_ins      NUMBER (1) , 
-     num_llave_ins        NUMBER (2) 
-    ) 
+CREATE TABLE ID_TIPO
+(
+    id_tipo             NUMBER (2)  NOT NULL ,
+    descripcion_tipo    VARCHAR2 (30)  NOT NULL ,
+    INSTRUMENTO_cod_ins VARCHAR2 (30)  NOT NULL
+)
 ;
 
-ALTER TABLE INSTRUMENTO 
+ALTER TABLE ID_TIPO
+    ADD CONSTRAINT ID_TIPO_PK PRIMARY KEY ( id_tipo ) ;
+
+CREATE TABLE INSTRUMENTO
+(
+    CLIENTE_rut_cli      VARCHAR2 (13) ,
+    cod_ins              VARCHAR2 (30)  NOT NULL ,
+    nom_ins              VARCHAR2 (30)  NOT NULL ,
+    marca_ins            VARCHAR2 (30)  NOT NULL ,
+    anio_fab_ins         NUMBER (4)  NOT NULL ,
+    deterioro_ins        NUMBER (1)  NOT NULL ,
+    estado_ins           VARCHAR2 (30)  NOT NULL ,
+    tipo_ins             NUMBER (1)  NOT NULL ,
+    fec_ingreso_ins      DATE  NOT NULL ,
+    encordado_cuerda_ins NUMBER (1) ,
+    num_cuerdas_ins      NUMBER (2) ,
+    tipo_parche_ins      NUMBER (1) ,
+    diam_perc_ins        NUMBER (2) ,
+    siste_llave_ins      NUMBER (1) ,
+    num_llave_ins        NUMBER (2)
+)
+;
+
+ALTER TABLE INSTRUMENTO
     ADD CONSTRAINT INSTRUMENTO_PK PRIMARY KEY ( cod_ins ) ;
 
-ALTER TABLE INSTRUMENTO 
-    ADD CONSTRAINT INSTRUMENTO_CLIENTE_FK FOREIGN KEY 
-    ( 
-     CLIENTE_rut_cli
-    ) 
-    REFERENCES CLIENTE 
-    ( 
-     rut_cli
-    ) 
+ALTER TABLE ID_TIPO
+    ADD CONSTRAINT ID_TIPO_INSTRUMENTO_FK FOREIGN KEY
+        (
+         INSTRUMENTO_cod_ins
+            )
+        REFERENCES INSTRUMENTO
+            (
+             cod_ins
+                )
 ;
 
-CREATE OR REPLACE TRIGGER FKNTO_INSTRUMENTO 
-BEFORE UPDATE OF CLIENTE_rut_cli 
-ON INSTRUMENTO 
-FOR EACH ROW 
-BEGIN 
- IF :old.CLIENTE_rut_cli IS NOT NULL THEN 
-  raise_application_error(-20225,'Non Transferable FK constraint INSTRUMENTO_CLIENTE_FK on table INSTRUMENTO is violated'); 
- END IF; 
-END; 
+ALTER TABLE INSTRUMENTO
+    ADD CONSTRAINT INSTRUMENTO_CLIENTE_FK FOREIGN KEY
+        (
+         CLIENTE_rut_cli
+            )
+        REFERENCES CLIENTE
+            (
+             rut_cli
+                )
+;
+
+CREATE OR REPLACE TRIGGER FKNTO_INSTRUMENTO
+BEFORE UPDATE OF CLIENTE_rut_cli
+       ON INSTRUMENTO
+           FOR EACH ROW
+BEGIN
+ IF :old.CLIENTE_rut_cli IS NOT NULL THEN
+  raise_application_error(-20225,'Non Transferable FK constraint INSTRUMENTO_CLIENTE_FK on table INSTRUMENTO is violated');
+END IF;
+END;
 /
 
 
 
--- Informe de Resumen de Oracle SQL Developer Data Modeler: 
--- 
--- CREATE TABLE                             2
+-- Informe de Resumen de Oracle SQL Developer Data Modeler:
+--
+-- CREATE TABLE                             3
 -- CREATE INDEX                             0
--- ALTER TABLE                              3
+-- ALTER TABLE                              5
 -- CREATE VIEW                              0
 -- ALTER VIEW                               0
 -- CREATE PACKAGE                           0

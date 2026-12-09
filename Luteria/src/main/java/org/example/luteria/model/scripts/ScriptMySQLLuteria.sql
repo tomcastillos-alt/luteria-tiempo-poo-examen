@@ -12,6 +12,19 @@ CREATE TABLE CLIENTE
 ALTER TABLE CLIENTE
     ADD CONSTRAINT CLIENTE_PK PRIMARY KEY ( rut_cli ) ;
 
+
+
+CREATE TABLE ID_TIPO
+(
+    id_tipo             TINYINT NOT NULL ,
+    descripcion_tipo    VARCHAR (30)  NOT NULL ,
+    INSTRUMENTO_cod_ins VARCHAR (30)  NOT NULL
+)
+;
+
+ALTER TABLE ID_TIPO
+    ADD CONSTRAINT ID_TIPO_PK PRIMARY KEY ( id_tipo ) ;
+
 CREATE TABLE INSTRUMENTO
 (
     CLIENTE_rut_cli      VARCHAR (13)  NOT NULL ,
@@ -21,7 +34,6 @@ CREATE TABLE INSTRUMENTO
     anio_fab_ins         SMALLINT      NOT NULL ,
     deterioro_ins        TINYINT       NOT NULL ,
     estado_ins           VARCHAR (30)  NOT NULL ,
-    tipo_ins             TINYINT       NOT NULL ,
     fec_ingreso_ins      DATETIME      NOT NULL ,
     encordado_cuerda_ins TINYINT ,
     num_cuerdas_ins      TINYINT ,
@@ -31,8 +43,22 @@ CREATE TABLE INSTRUMENTO
     num_llave_ins        TINYINT
 );
 
+
 ALTER TABLE INSTRUMENTO
     ADD PRIMARY KEY ( cod_ins );
+
+
+
+ALTER TABLE ID_TIPO
+    ADD CONSTRAINT ID_TIPO_INSTRUMENTO_FK FOREIGN KEY
+        (
+         INSTRUMENTO_cod_ins
+            )
+        REFERENCES INSTRUMENTO
+            (
+             cod_ins
+                )
+;
 
 ALTER TABLE INSTRUMENTO
     ADD CONSTRAINT INSTRUMENTO_CLIENTE_FK FOREIGN KEY ( CLIENTE_rut_cli )
