@@ -4,8 +4,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import org.example.luteria.model.dao.ClienteDao;
+import org.example.luteria.model.dao.PersistenciaException;
+import org.example.luteria.model.model.Cliente;
 
-public class NuevoClienteController {
+import java.util.List;
+
+public class NuevoClienteController implements ClienteDao {
 
     @FXML
     private Button btnCancelarRegistro;
@@ -32,10 +37,24 @@ public class NuevoClienteController {
     private TextField txtTelRegistro;
 
 
-    public void mensaje(String mensaje, boolean esError){
-        ///lblMensaje.setText(mensaje == null ? "" : mensaje);
-        ///lblMensaje.setTextFill(esError ? Color.RED : Color.GREEN);
-        ///lblMensaje.setVisible(mensaje != null && ! mensaje.isEmpty());
+
+    @Override
+    public List<Cliente> obtenerTodos() throws PersistenciaException {
+        return List.of();
     }
 
+    @Override
+    public void insertar(Cliente cliente) throws PersistenciaException {
+
+    }
+
+    @Override
+    public void actualizar(Cliente cliente) throws PersistenciaException {
+
+    }
+
+    @Override
+    public void eliminar(Cliente cliente) throws PersistenciaException {
+
+    }
 }
