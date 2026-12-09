@@ -23,25 +23,22 @@ public class MainController {
     private Button btnCalcularPresupuesto;
 
     @FXML
+    private Button btnEliminarCliente;
+
+    @FXML
     private Button btnEliminarInstrumento;
 
     @FXML
-    private Button btnGuardarCliente;
-
-    @FXML
     private Button btnGuardarInstrumento;
-
-    @FXML
-    private Button btnGuardarYRegistrarInstrumento;
-
-    @FXML
-    private Button btnLimpiarCliente;
 
     @FXML
     private Button btnLimpiarFiltros;
 
     @FXML
     private Button btnLimpiarFormulario;
+
+    @FXML
+    private Button btnRegistrarNuevoCliente;
 
     @FXML
     private Button btnVerResumen;
@@ -143,6 +140,9 @@ public class MainController {
     private Label lblMensajeCliente;
 
     @FXML
+    private Label lblMensajeCliente1;
+
+    @FXML
     private Label lblMensajeInstrumento;
 
     @FXML
@@ -182,22 +182,13 @@ public class MainController {
     private TextField txtCodigoRestauracion;
 
     @FXML
-    private TextField txtCorreo;
-
-    @FXML
     private TextField txtDiametroParche;
-
-    @FXML
-    private TextField txtDireccion;
 
     @FXML
     private DatePicker txtFechaIngreso;
 
     @FXML
     private TextField txtMarca;
-
-    @FXML
-    private TextField txtNombreCompleto;
 
     @FXML
     private TextField txtNombreInstrumento;
@@ -208,14 +199,8 @@ public class MainController {
     @FXML
     private TextField txtNumeroLlaves;
 
-    @FXML
-    private TextField txtRutCliente;
 
-    @FXML
-    private TextField txtTelefonoCliente;
-
-
-    public void mensaje(String mensaje, boolean esError){
+public void mensaje(String mensaje, boolean esError){
         ///lblMensaje.setText(mensaje == null ? "" : mensaje);
         ///lblMensaje.setTextFill(esError ? Color.RED : Color.GREEN);
         ///lblMensaje.setVisible(mensaje != null && ! mensaje.isEmpty());
