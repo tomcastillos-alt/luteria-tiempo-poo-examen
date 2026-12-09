@@ -3,17 +3,17 @@ package org.example.luteria.model.model;
 import org.example.luteria.model.utils.Validaciones;
 
 public abstract class Instrumento implements Restaurable {
-    private String codigo;
+    private final String codigo;
     private String nombre;
     private String marca;
     private int anioFabricacion; // 1700 a 2026
     private int gradoDeterioro; // 1 A 5
     private String fechaIngreso; // YY/MM/AAAA
-    private String estado;
+    private String estado = "INGRESADO A DIAGNÓSTICO";
     private String rutCliente;
 
     protected Instrumento(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente) {
-        setCodigo(codigo);
+        this.codigo = Validaciones.validarCodigo(codigo);
         setNombre(nombre);
         setMarca(marca);
         setAnioFabricacion(anioFabricacion);
@@ -26,13 +26,6 @@ public abstract class Instrumento implements Restaurable {
 
     public String getCodigo() {
         return codigo;
-    }
-
-    public void setCodigo(String codigo) {
-        if ( codigo == null ||codigo.isBlank()){
-            throw new IllegalArgumentException("el código no puede estar vacío");
-        }
-        this.codigo = codigo;
     }
 
     public String getNombre() {
@@ -83,9 +76,9 @@ public abstract class Instrumento implements Restaurable {
         return estado;
     }
 
-    public void setEstado(String estado) {
-        Validaciones.validarTexto(estado,"estado");
-        this.estado = estado;
+    public void setEstado(String nuevoEstado) {
+        Validaciones.validarEstado(this.estado,nuevoEstado);
+        this.estado = nuevoEstado.trim().toUpperCase();
     }
 
     public String getRutCliente() {
