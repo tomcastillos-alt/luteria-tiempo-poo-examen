@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="Table" objectID="EDE07A13-EBBA-239B-3631-13FDD7C2C85C" name="CLIENTE" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.relational.Table" propertyParentId="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Table" objectID="6EC56B8B-4105-4475-0E6A-FD32F160FF1C" name="INSTRUMENTO" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.relational.Table" propertyParentId="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" propertySourceId="" propertyTargetId=""/>
+   <object objectType="FKIndexAssociation" objectID="1D7E3409-9A02-E05D-AC2F-AC52BAF44A8F" name="INSTRUMENTO_CLIENTE_FK" seqName="seg_0" containerID="6EC56B8B-4105-4475-0E6A-FD32F160FF1C" refContainerID="EDE07A13-EBBA-239B-3631-13FDD7C2C85C" propertyClassName="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" propertyParentId="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" propertySourceId="EDE07A13-EBBA-239B-3631-13FDD7C2C85C" propertyTargetId="6EC56B8B-4105-4475-0E6A-FD32F160FF1C"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>
