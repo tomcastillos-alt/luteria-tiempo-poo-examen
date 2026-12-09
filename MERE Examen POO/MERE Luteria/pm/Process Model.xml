@@ -1,7 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<ProcessModel class="oracle.dbtools.crest.model.design.process.ProcessModel" name="Process Model" id="7BCB4ED5-A197-5BF8-10E5-182A8036E1E2">
-<createdBy>ariox</createdBy>
-<createdTime>2026-12-09 21:20:54 UTC</createdTime>
-<ownerDesignName>MERE Luteria</ownerDesignName>
-<shouldBeOpen>false</shouldBeOpen>
-</ProcessModel>

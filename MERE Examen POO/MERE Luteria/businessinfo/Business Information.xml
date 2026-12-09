@@ -1,7 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<BusinessInfoDesign class="oracle.dbtools.crest.model.businessinfo.BusinessInfoDesign" name="Business Information" id="096281D5-EC9F-C354-5A0B-511CE6BE4B5D">
-<createdBy>ariox</createdBy>
-<createdTime>2026-12-09 21:20:54 UTC</createdTime>
-<ownerDesignName>MERE Luteria</ownerDesignName>
-<shouldBeOpen>false</shouldBeOpen>
-</BusinessInfoDesign>
