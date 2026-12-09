@@ -4,6 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.stage.Stage;
+import org.example.luteria.model.model.Cliente;
+import org.example.luteria.model.model.Instrumento;
 
 public class ResumenTecnicoController {
 
@@ -20,15 +23,34 @@ public class ResumenTecnicoController {
     private Label lblNomCustodioRT;
 
     @FXML
-    private Label lblSubtituloInsRT;
-
-    @FXML
     private Label lblTelRT;
-
-    @FXML
-    private Label lblTituloInstRT;
 
     @FXML
     private TextArea txtFichaTecnica;
 
+    private Instrumento instrumento;
+    private Cliente cliente;
+
+    public void setDatos(Instrumento instrumento, Cliente cliente){
+        this.instrumento = instrumento;
+        this.cliente = cliente;
+        mostrarResumen();
+    }
+
+    private void mostrarResumen(){
+
+        if (instrumento == null){
+            return;
+        }
+        txtFichaTecnica.setText(instrumento.obtenerResumenTecnico());
+        lblEstadoRT.setText(instrumento.getEstado());
+        lblCostoTotalRT.setText(String.valueOf(instrumento.calcularCostoRestauracion()));
+        lblNomCustodioRT.setText(cliente != null ? cliente.getNombre() : "sin cliente");
+        lblTelRT.setText(cliente != null ? cliente.getTelefono() : "");
+    }
+
+    private void cerrar(){
+        Stage stage = ((Stage) btnCerrarFicha.getScene().getWindow());
+        stage.close();
+    }
 }
