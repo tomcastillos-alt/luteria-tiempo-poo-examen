@@ -4,13 +4,16 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import org.example.luteria.model.dao.ClienteDao;
+import org.example.luteria.model.dao.ClienteDaoImpl;
 import org.example.luteria.model.dao.PersistenciaException;
 import org.example.luteria.model.model.Cliente;
 
+import java.awt.event.ActionEvent;
 import java.util.List;
 
-public class NuevoClienteController implements ClienteDao {
+public class NuevoClienteController {
 
     @FXML
     private Button btnCancelarRegistro;
@@ -36,25 +39,63 @@ public class NuevoClienteController implements ClienteDao {
     @FXML
     private TextField txtTelRegistro;
 
+    private ClienteDaoImpl clienteDao;
+    private Cliente clienteMemoria;
 
-
-    @Override
-    public List<Cliente> obtenerTodos() throws PersistenciaException {
-        return List.of();
-    }
-
-    @Override
-    public void insertar(Cliente cliente) throws PersistenciaException {
+    @FXML
+    private void initialize(){
+        lblRegistroError.setVisible(false);
+        lblRegistroError.setText("");
 
     }
 
-    @Override
-    public void actualizar(Cliente cliente) throws PersistenciaException {
-
+    public void setClienteDao(ClienteDaoImpl clienteDao){
+        this.clienteDao = clienteDao;
     }
 
-    @Override
-    public void eliminar(Cliente cliente) throws PersistenciaException {
-
+    public Cliente getClienteMemoria(){
+        return clienteMemoria;
     }
+
+    @FXML
+    private void onGuardarCliente(){
+        lblRegistroError.setVisible(false);
+
+        try{
+            Cliente nuevoCliente = new Cliente(
+                    txtRutRegistro.getText().trim(),
+                    txtNombreRegistro.getText().trim(),
+                    txtTelRegistro.getText().trim(),
+                    txtCorreoRegistro.getText().trim(),
+                    txtDirRegistro.getText().trim()
+            );
+            if(clienteDao !=null){
+                clienteDao.insertar(nuevoCliente);
+            }
+            this.clienteMemoria = nuevoCliente;
+            cerrar();
+        }catch (IllegalArgumentException e){
+            error(e.getMessage());
+        }catch (PersistenciaException e){
+            error("Error al guardar nuevo cliente: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onCancelar(){
+        cerrar();
+    }
+
+    private void cerrar(){
+        Stage stage = (Stage) btnCancelarRegistro.getScene().getWindow();
+        stage.close();
+    }
+
+    private void error(String mensaje){
+        lblRegistroError.setText(mensaje);
+        lblRegistroError.setVisible(true);
+    }
+
+
+
 }
