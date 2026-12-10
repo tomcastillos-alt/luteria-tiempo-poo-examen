@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* ============================================================
    Luteria Tiempo - tema "limpio"
    Minimalista, claro, sin gradientes ni sombras fuertes.
@@ -308,3 +309,114 @@
     -fx-background-radius: 4px;
     -fx-font-size: 12px;
 }
+=======
+.root{
+    -color-fondo: #f6f6f6;
+    -color-tarjeta: white;
+    -color-borde: #000000;
+
+
+
+
+    -fxfont-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+    -fxfont-size: 15px;
+    -fxbackground-color: -color-fondo;
+
+}
+.tab-pane{
+    -fxbackground-color: #ffffff;
+}
+
+.tab-pane .tab::selection{
+    -fxbackground-color: #edfba7;
+}
+
+.titulo{
+    -font-family: Segoe UI;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.textoDestacado{
+    -fx-font-weight: bold;
+    -font-family: Segoe UI;
+}
+
+.textoSecundario{
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -font-family: Segoe UI;
+}
+
+
+.campoLectura{
+    -fx-font-size: 14px;
+    -fx-background-color: #F0EAE1;
+}
+
+.subtarjeta-tipo {
+    -fx-background-color: #FAF6F0;
+    -fx-border-color: black;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+}
+
+
+.subtarjeta-tipo:disabled {
+    -fx-opacity: 0.5;
+    -fx-background-color: #ECE7E0;
+}
+
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 6px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #EFE7DC;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F3D9C6;
+    -fx-text-fill: #000000;
+}
+
+.btnRegistrar{
+    -fx-border-color: #03c861;
+    -fx-text-fill: #03c861;
+
+}
+.btnRegistrar:hover{
+    -fx-border-color: #00813f;
+    -fx-text-fill: #00813f;
+}
+
+.btnBorrar{
+    -fx-border-color: #cf0000;
+    -fx-text-fill: #cf0000;
+}
+
+.btnBorrar:hover{
+    -fx-border-color: #8e0000;
+    -fx-text-fill: #8e0000;
+}
+
+
+.btnSecundario{
+    -fx-border-color: #006cfb ;
+    -fx-text-fill: #006cfb;
+}
+
+.btnSecundario:hover{
+    -fx-border-color: #004dbc ;
+    -fx-text-fill: #004dbc;
+}
+>>>>>>> main
