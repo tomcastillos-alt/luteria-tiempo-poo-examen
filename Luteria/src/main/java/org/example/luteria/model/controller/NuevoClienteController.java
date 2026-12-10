@@ -10,7 +10,7 @@ import org.example.luteria.model.model.Cliente;
 
 import java.util.List;
 
-public class NuevoClienteController implements ClienteDao {
+public class NuevoClienteController {
 
     @FXML
     private Button btnCancelarRegistro;
@@ -37,24 +37,12 @@ public class NuevoClienteController implements ClienteDao {
     private TextField txtTelRegistro;
 
 
-
-    @Override
-    public List<Cliente> obtenerTodos() throws PersistenciaException {
-        return List.of();
-    }
-
-    @Override
-    public void insertar(Cliente cliente) throws PersistenciaException {
+    @FXML
+    private void initialize(){
+        lblRegistroError.setVisible(true);
 
     }
 
-    @Override
-    public void actualizar(Cliente cliente) throws PersistenciaException {
 
-    }
 
-    @Override
-    public void eliminar(Cliente cliente) throws PersistenciaException {
-
-    }
 }
