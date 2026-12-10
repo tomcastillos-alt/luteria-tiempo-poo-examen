@@ -58,7 +58,7 @@ public class NuevoClienteController {
     }
 
     @FXML
-    private void onGuardarCliente(ActionEvent event){
+    private void onGuardarCliente(){
         lblRegistroError.setVisible(false);
 
         try{
@@ -84,7 +84,7 @@ public class NuevoClienteController {
     }
 
     @FXML
-    private void onCancelar(ActionEvent event){
+    private void onCancelar(){
         cerrar();
     }
 
