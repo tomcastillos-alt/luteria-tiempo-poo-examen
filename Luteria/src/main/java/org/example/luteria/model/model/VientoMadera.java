@@ -9,7 +9,35 @@ public class VientoMadera extends Instrumento{
     private static final int FACTOR_DETERIORO = 48000;
     private static final int MINUTO = 240;
 
-    private String sisteLlave; //boehm, alemán y simple
+    public enum TipoLlave {
+        BOEHM("Boehm"),
+        ALEMAN("Aleman"),
+        SIMPLE("Simple");
+        private final String descripcion;
+
+        TipoLlave(String descripcion){
+            this.descripcion = descripcion;
+        }
+
+
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        public static TipoLlave configurar(String valor){
+            Validaciones.validarTexto(valor,"sistema de llave");
+
+            String tipo = valor.trim().toLowerCase();
+            for (TipoLlave e: values()){
+                if (e.descripcion.equals(tipo)){
+                    return e;
+                }
+            }
+            throw new IllegalArgumentException("el sistema de llave debe ser boehm, alemán o simple");
+        }
+    }
+
+    private TipoLlave sisteLlave; //boehm, alemán y simple
     private int numLlave; // 0 a 25
 
     public VientoMadera(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String sisteLlave, int numLlave) {
@@ -19,17 +47,20 @@ public class VientoMadera extends Instrumento{
     }
 
     public String getSisteLlave() {
-        return sisteLlave;
+        return sisteLlave.getDescripcion();
     }
 
-    public void setSisteLlave(String sisteLlave) {
-        Validaciones.validarTexto(sisteLlave,"sistema de llave");
-
-        String sistema = sisteLlave.trim().toLowerCase();
-        if (!sistema.equals("boehm") && !sistema.equals("aleman") && !sistema.equals("simple")){
-            throw new IllegalArgumentException("el sistema de llave debe ser boehm, aleman o simple");
+    //para el comboBox
+    public void setSisteLlave(TipoLlave sisteLlave) {
+        if (sisteLlave == null) {
+            throw new IllegalArgumentException("El parche es obligatorio");
         }
-        this.sisteLlave = sistema;
+        this.sisteLlave = sisteLlave;
+    }
+
+    //para el constructor
+    public void setSisteLlave(String sisteLlave) {
+        this.sisteLlave = TipoLlave.configurar(sisteLlave);
     }
 
     public int getNumLlave() {

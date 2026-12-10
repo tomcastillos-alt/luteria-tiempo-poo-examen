@@ -1,5 +1,10 @@
-org\example\luteria\model\controller\ResumenTecnicoController.class
-org\example\luteria\model\utils\Paths.class
+org\example\luteria\model\model\Instrumento$TipoInstrumento.class
+org\example\luteria\model\utils\Validaciones$ConfigurarEstado.class
+org\example\luteria\model\model\PercusionAntigua$TipoParche.class
 org\example\luteria\model\dao\ClienteDao.class
 org\example\luteria\model\controller\NuevoClienteController.class
+org\example\luteria\model\model\VientoMadera$TipoLlave.class
+org\example\luteria\model\controller\ResumenTecnicoController.class
+org\example\luteria\model\utils\Paths.class
+org\example\luteria\model\model\CuerdaAntigua$TipoEncordado.class
 org\example\luteria\model\dao\InstrumentoDao.class

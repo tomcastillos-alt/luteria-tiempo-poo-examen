@@ -12,10 +12,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
 import org.example.luteria.model.dao.InstrumentoDao;
 import org.example.luteria.model.dao.PersistenciaException;
-import org.example.luteria.model.model.Cliente;
-import org.example.luteria.model.model.Instrumento;
+import org.example.luteria.model.model.*;
+import org.example.luteria.model.utils.Validaciones;
 
-import java.awt.*;
 import java.util.List;
 
 public class MainController implements InstrumentoDao {
@@ -51,25 +50,25 @@ public class MainController implements InstrumentoDao {
     private Button btnVerResumen;
 
     @FXML
-    private ComboBox<String> cmbFiltroEstado;
+    private ComboBox<Validaciones.ConfigurarEstado> cmbFiltroEstado;
 
     @FXML
-    private ComboBox<?> cmbFiltroTipo;
+    private ComboBox<Instrumento.TipoInstrumento> cmbFiltroTipo;
 
     @FXML
     private ComboBox<Cliente> cmbSelCliente;
 
     @FXML
-    private ComboBox<?> cmbSistemaLlaves;
+    private ComboBox<VientoMadera.TipoLlave> cmbSistemaLlaves;
 
     @FXML
-    private ComboBox<?> cmbTipoEncordado;
+    private ComboBox<CuerdaAntigua.TipoEncordado> cmbTipoEncordado;
 
     @FXML
-    private ComboBox<?> cmbTipoInstrumento;
+    private ComboBox<Instrumento.TipoInstrumento> cmbTipoInstrumento;
 
     @FXML
-    private ComboBox<?> cmbTipoParche;
+    private ComboBox<PercusionAntigua.TipoParche> cmbTipoParche;
 
     @FXML
     private TableColumn<Cliente, String> colClienteCorreo;
@@ -206,6 +205,17 @@ public class MainController implements InstrumentoDao {
     @FXML
     private TextField txtNumeroLlaves;
 
+    @FXML
+    private void initialize(){
+        cmbFiltroEstado.getItems().setAll(Validaciones.ConfigurarEstado.values());
+        cmbSistemaLlaves.getItems().setAll(VientoMadera.TipoLlave.values());
+        cmbTipoEncordado.getItems().setAll(CuerdaAntigua.TipoEncordado.values());
+        cmbTipoParche.getItems().setAll(PercusionAntigua.TipoParche.values());
+        cmbTipoInstrumento.getItems().setAll(Instrumento.TipoInstrumento.values());
+        cmbFiltroTipo.getItems().setAll(Instrumento.TipoInstrumento.values());
+
+    }
+
 
 
     @Override
@@ -226,5 +236,9 @@ public class MainController implements InstrumentoDao {
     @Override
     public void eliminar(Instrumento instrumento) throws PersistenciaException {
 
+    }
+
+    private void obtenerClientes(List<Cliente> lista){
+        cmbSelCliente.getItems().setAll(lista);
     }
 }

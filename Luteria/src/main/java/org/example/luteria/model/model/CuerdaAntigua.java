@@ -8,8 +8,35 @@ public class CuerdaAntigua extends Instrumento{
     private static final int FACTOR_ANTIGUEDAD = 1500;
     private static final int MINUTO = 180;
 
+    public enum TipoEncordado {
+        TRIPA("Nylon"),
+        NYLON("Nylon"),
+        ACERO("Acero");
+        private final String descripcion;
 
-    private String encordado; // (tripa, nylon,acero)
+        TipoEncordado(String descripcion){
+            this.descripcion = descripcion;
+        }
+
+
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        public static TipoEncordado configurar(String valor){
+            Validaciones.validarTexto(valor,"encordado");
+
+            String tipo = valor.trim().toLowerCase();
+            for (TipoEncordado e: values()){
+                if (e.descripcion.equals(tipo)){
+                    return e;
+                }
+            }
+            throw new IllegalArgumentException("El encordado debe ser nylon, tripa o acero");
+        }
+    }
+
+    private TipoEncordado encordado; // (tripa, nylon,acero)
     private int numCuerdas; // 4 a 12
 
     public CuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String encordado, int numCuerdas) {
@@ -19,18 +46,22 @@ public class CuerdaAntigua extends Instrumento{
     }
 
 
+
     public String getEncordado() {
-        return encordado;
+        return encordado.getDescripcion();
     }
 
-    public void setEncordado(String encordado) {
-        Validaciones.validarTexto(encordado,"encordado");
-
-        String tipo = encordado.trim().toLowerCase();
-        if (!tipo.equals("tripa") && !tipo.equals("nylon") && !tipo.equals("acero")){
-            throw new IllegalArgumentException("debe ser entre nylon,tripa o acero ");
+    //para el comboBox
+    public void setEncordado(TipoEncordado encordado) {
+        if (encordado == null) {
+            throw new IllegalArgumentException("El encordado es obligatorio");
         }
-        this.encordado = tipo;
+        this.encordado = encordado;
+    }
+
+    //para el constructor
+    public void setEncordado(String encordado) {
+        this.encordado = TipoEncordado.configurar(encordado);
     }
 
     public int getNumCuerdas() {

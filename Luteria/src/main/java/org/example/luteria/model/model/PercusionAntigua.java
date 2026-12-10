@@ -9,7 +9,35 @@ public class PercusionAntigua extends Instrumento{
     private static final int FACTOR_DETERIORO = 12000;
     private static final int MINUTO = 150;
 
-    private String tipoParche; // (Cuero natural, Piel sintética o Membrana mixta
+    public enum TipoParche {
+        CUERO("Cuero natural"),
+        PIEL("Piel sintetcia"),
+        MEMBRNA("Membrana mixta");
+        private final String descripcion;
+
+        TipoParche(String descripcion){
+            this.descripcion = descripcion;
+        }
+
+
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        public static TipoParche configurar(String valor){
+            Validaciones.validarTexto(valor,"parche");
+
+            String tipo = valor.trim().toLowerCase();
+            for (TipoParche e: values()){
+                if (e.descripcion.equals(tipo)){
+                    return e;
+                }
+            }
+            throw new IllegalArgumentException("El tipo de parche debe ser cuero natural, piel sintética o membrana mixta");
+        }
+    }
+
+    private TipoParche tipoParche; // (Cuero natural, Piel sintética o Membrana mixta
     private int diametroCm; // 20 a 80
 
 
@@ -20,17 +48,20 @@ public class PercusionAntigua extends Instrumento{
     }
 
     public String getTipoParche() {
-        return tipoParche;
+        return tipoParche.getDescripcion();
     }
 
-    public void setTipoParche(String tipoParche) {
-        Validaciones.validarTexto(tipoParche,"tipo de parche");
-
-        String parche = tipoParche.trim().toLowerCase();
-        if (!parche.equals("cuero natural") && !parche.equals("piel sintetica") && !parche.equals("membrana mixta")){
-            throw new IllegalArgumentException("El tipo de parche debe ser cuero natural, piel sintetica o membrana mixta");
+    //para el comboBox
+    public void setParche(TipoParche parche) {
+        if (parche == null) {
+            throw new IllegalArgumentException("El parche es obligatorio");
         }
         this.tipoParche = parche;
+    }
+
+    //para el constructor
+    public void setTipoParche(String tipoParche) {
+        this.tipoParche = TipoParche.configurar(tipoParche);
     }
 
     public int getDiametroCm() {

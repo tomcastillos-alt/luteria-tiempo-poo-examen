@@ -96,28 +96,46 @@ public class Validaciones {
         return valorLimpio;
     }
 
-    private static int configurarEstado(String estado){
-        validarTexto(estado, "estado");
+    public enum ConfigurarEstado {
+        INGRESADO("INGRESADO A DIAGNÓSTICO",1),
+        RESTAURACION("EN RESTAURACIÓN ARTESANAL",2),
+        PRUEBAS("EN AFINACIÓN Y PRUEBAS",3),
+        DEVUELTO("DEVUELTO AL CUSTODIO",4);
+        private final String descripcion;
+        private final int orden;
 
-        return switch (estado.trim().toUpperCase()) {
-            case "INGRESADO A DIAGNÓSTICO"   -> 1;
-            case "EN RESTAURACIÓN ARTESANAL" -> 2;
-            case "EN AFINACIÓN Y PRUEBAS"    -> 3;
-            case "DEVUELTO AL CUSTODIO"      -> 4;
-            default -> throw new IllegalArgumentException("estado desconocido: "+ estado);
-        };
-    }
-
-    public static void validarEstado(String estadoActual, String estadoNuevo){
-        int actual = configurarEstado(estadoActual);
-        int nuevo = configurarEstado(estadoNuevo);
-
-        if (nuevo < actual ){
-            throw new IllegalArgumentException("no puedes volver de estado "+ estadoActual+ " a "+ estadoNuevo);
+        ConfigurarEstado(String descripcion, int orden){
+            this.descripcion = descripcion;
+            this.orden = orden;
         }
 
-        if (nuevo > actual + 1){
-            throw new IllegalArgumentException("no se puede saltar fases, solo puedes avanzar al siguiente");
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        public static ConfigurarEstado configurar(String valor){
+            validarTexto(valor, "ConfigurarEstado");
+
+            String valorLimpio = valor.trim().toUpperCase();
+
+            for (ConfigurarEstado e: values()){
+                if (e.descripcion.equals(valorLimpio)){
+                    return e;
+                }
+            }
+            throw new IllegalArgumentException("ConfigurarEstado desconocido "+valor);
+        }
+
+        public ConfigurarEstado validarEstado(String nuevoEstado){
+            ConfigurarEstado nuevo = configurar(nuevoEstado);
+
+            if (nuevo.orden < this.orden) {
+                throw new IllegalArgumentException("No puedes volver al ConfigurarEstado anterior");
+            }
+            if (nuevo.orden > this.orden + 1) {
+                throw new IllegalArgumentException("No se puede saltar fases, solo puedes avanzar al siguiente");
+            }
+            return nuevo;
         }
     }
 }
