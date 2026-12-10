@@ -41,8 +41,8 @@ public class PercusionAntigua extends Instrumento{
     private int diametroCm; // 20 a 80
 
 
-    public PercusionAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String tipoParche, int diametroCm) {
-        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
+    public PercusionAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String rutCliente, String tipoParche, int diametroCm) {
+        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, rutCliente);
         setTipoParche(tipoParche);
         setDiametroCm(diametroCm);
     }

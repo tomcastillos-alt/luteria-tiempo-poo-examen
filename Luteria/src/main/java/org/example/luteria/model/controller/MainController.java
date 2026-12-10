@@ -10,22 +10,23 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
-import org.example.luteria.model.dao.InstrumentoDao;
-import org.example.luteria.model.dao.PersistenciaException;
+import org.example.luteria.model.dao.*;
 import org.example.luteria.model.model.*;
 import org.example.luteria.model.utils.Paths;
 import org.example.luteria.model.utils.Validaciones;
 
 import java.io.IOException;
-import java.util.List;
+import java.time.LocalDate;
 
-public class MainController implements InstrumentoDao {
+public class MainController {
 
-    private final InstrumentoDao dao =null;
+    private final InstrumentoDao dao = new JdbcInstrumentoDao();
+    private final ClienteDao clienteDao = new ClienteDaoImpl();
 
     @FXML
     private Button btnAgregarCliente;
@@ -183,13 +184,20 @@ public class MainController implements InstrumentoDao {
     @FXML
     private Label lblTotalPiezas;
 
+    @FXML
+    private GridPane panelCuerdaAntigua;
 
+    @FXML
+    private GridPane panelPercusionAntigua;
+
+    @FXML
+    private GridPane panelVientoMadera;
 
     @FXML
     private Label pista;
 
     @FXML
-    private Spinner<?> spnGradoDeterioro;
+    private Spinner<Integer> spnGradoDeterioro;
 
     @FXML
     private Tab tabGestionClientes;
@@ -232,6 +240,8 @@ public class MainController implements InstrumentoDao {
 
     private final ObservableList<Instrumento> instrumentos = FXCollections.observableArrayList();
     private FilteredList<Instrumento> filtro;
+    private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
+    private Instrumento instrumentoEnEdicion;
 
     @FXML
     private void initialize(){
@@ -249,6 +259,11 @@ public class MainController implements InstrumentoDao {
                 return null;
             }
         });
+
+        SpinnerValueFactory<Integer> factoryDeterioro =
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 5, 1);
+
+        spnGradoDeterioro.setValueFactory(factoryDeterioro);
 
         cmbFiltroTipo.getItems().setAll(Instrumento.TipoInstrumento.values());
         cmbFiltroTipo.getItems().add(null);
@@ -268,6 +283,7 @@ public class MainController implements InstrumentoDao {
         cmbTipoEncordado.getItems().setAll(CuerdaAntigua.TipoEncordado.values());
         cmbTipoParche.getItems().setAll(PercusionAntigua.TipoParche.values());
         cmbTipoInstrumento.getItems().setAll(Instrumento.TipoInstrumento.values());
+        cmbSelCliente.setItems(clientes);
 
         configurarTabla();
         filtro = new FilteredList<>(instrumentos, instrumento -> true);
@@ -279,9 +295,19 @@ public class MainController implements InstrumentoDao {
         cmbFiltroTipo.valueProperty().addListener((o, a, b) -> aplicarFiltro());
         cmbFiltroEstado.valueProperty().addListener((o, a, b) -> aplicarFiltro());
 
+        // implementation de mostrar panel
+        cmbTipoInstrumento.valueProperty().addListener((obs, anterior, nuevo) -> mostrarPanel(nuevo));
+        mostrarPanel(null);
+
         btnVerResumen.setDisable(true);
         btnEliminarInstrumentoHistorial.setDisable(true);
         btnAvanzarEstadoHistorial.setDisable(true);
+
+        cargarClientes();
+        cargarInstrumentos();
+
+        txtCodigoRestauracion.setEditable(false);
+        txtCodigoRestauracion.setText(generarCodigo());
 
 
     }
@@ -421,30 +447,283 @@ public class MainController implements InstrumentoDao {
         aplicarFiltro();
     }
 
+// panel 2
 
-    @Override
-    public List<Instrumento> obtenerTodos() throws PersistenciaException {
-        return List.of();
+    private void mostrarPanel(Instrumento.TipoInstrumento tipo){
+        mostrar(panelCuerdaAntigua,tipo == Instrumento.TipoInstrumento.CUERDA);
+        mostrar(panelVientoMadera,tipo == Instrumento.TipoInstrumento.VIENTO);
+        mostrar(panelPercusionAntigua,tipo == Instrumento.TipoInstrumento.PERCUSION);
+        mostrar(pista, tipo == null);
     }
 
-    @Override
-    public void insertar(Instrumento instrumento) throws PersistenciaException {
+    private static void mostrar(Region panel, boolean visible) {
+        panel.setVisible(visible);
+        panel.setManaged(visible);
+    }
+
+    @FXML
+    public void btnAgregarCliente(ActionEvent actionEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(Paths.NUEVO_CLIENTE));
+            Scene scene = new Scene(loader.load());
+            NuevoClienteController controlador = loader.getController();
+            controlador.setClienteDao(new ClienteDaoImpl());
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(tblInstrumentos.getScene().getWindow());
+            stage.setTitle("Nuevo Cliente");
+            stage.setScene(scene);
+            stage.showAndWait();
+
+            Cliente nuevo = controlador.getClienteMemoria();
+            if (nuevo != null) {
+                cmbSelCliente.getItems().add(nuevo);
+                cmbSelCliente.setValue(nuevo);
+                lblMensajeCliente.setText("Cliente registrado: " + nuevo.getNombre());
+            }
+        } catch (IOException ee) {
+            throw new RuntimeException("No se pudo abrir el modal de cliente", ee);
+        }
+    }
+
+    @FXML
+    void btnActualizarInstrumento(ActionEvent event) {
+        Instrumento seleccionado = tblInstrumentos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            lblMensajeInstrumento.setText("Selecciona un instrumento de la tabla para editar.");
+            return;
+        }
+
+        instrumentoEnEdicion = seleccionado;
+
+        txtCodigoRestauracion.setText(seleccionado.getCodigo());
+        txtNombreInstrumento.setText(seleccionado.getNombre());
+        txtMarca.setText(seleccionado.getMarca());
+        txtAnioFabricacion.setText(String.valueOf(seleccionado.getAnioFabricacion()));
+        spnGradoDeterioro.getValueFactory().setValue(seleccionado.getGradoDeterioro());
+        txtFechaIngreso.setValue(LocalDate.parse(seleccionado.getFechaIngreso(), Validaciones.SALIDA));
+
+        cmbSelCliente.setValue(null);
+        for (Cliente c : cmbSelCliente.getItems()) {
+            if (c.getRut().equals(seleccionado.getRutCliente())) {
+                cmbSelCliente.setValue(c);
+                break;
+            }
+        }
+
+        Instrumento.TipoInstrumento tipo = tipoInstrumento(seleccionado);
+        cmbTipoInstrumento.setValue(tipo);
+
+        switch (tipo) {
+            case CUERDA -> {
+                CuerdaAntigua cuerda = (CuerdaAntigua) seleccionado;
+                txtNumeroCuerdas.setText(String.valueOf(cuerda.getNumCuerdas()));
+                cmbTipoEncordado.setValue(CuerdaAntigua.TipoEncordado.configurar(cuerda.getEncordado()));
+            }
+            case VIENTO -> {
+                VientoMadera viento = (VientoMadera) seleccionado;
+                txtNumeroLlaves.setText(String.valueOf(viento.getNumLlave()));
+                cmbSistemaLlaves.setValue(VientoMadera.TipoLlave.configurar(viento.getSisteLlave()));
+            }
+            case PERCUSION -> {
+                PercusionAntigua percusion = (PercusionAntigua) seleccionado;
+                txtDiametroParche.setText(String.valueOf(percusion.getDiametroCm()));
+                cmbTipoParche.setValue(PercusionAntigua.TipoParche.configurar(percusion.getTipoParche()));
+            }
+        }
+
+        tabPanePrincipal.getSelectionModel().select(tabRegistrarInstrumento);
+        lblMensajeInstrumento.setText("Editando " + seleccionado.getCodigo());
+    }
+
+    @FXML
+    public void btnCalcularPresupuesto(ActionEvent actionEvent) {
+        try {
+            Instrumento instrumento = construirInstrumentoDesdeFormulario();
+            int costo = instrumento.calcularCostoRestauracion();
+            lblCostoEstimado.setText(String.format("$ %,d CLP", costo));
+            lblMensajeInstrumento.setText("Costo estimado para " + instrumento.getNombre());
+        } catch (IllegalArgumentException e) {
+            lblCostoEstimado.setText("-");
+            lblMensajeInstrumento.setText(mensajeError(e));
+        }
+    }
+
+    public void btnLimpiarFormulario(ActionEvent actionEvent) {
+        txtCodigoRestauracion.clear();
+        txtNombreInstrumento.clear();
+        txtMarca.clear();
+        txtAnioFabricacion.clear();
+        txtNumeroCuerdas.clear();
+        txtNumeroLlaves.clear();
+        txtDiametroParche.clear();
+        txtFechaIngreso.setValue(null);
+
+        cmbSelCliente.setValue(null);
+        cmbTipoEncordado.setValue(null);
+        cmbSistemaLlaves.setValue(null);
+        cmbTipoParche.setValue(null);
+        cmbTipoInstrumento.setValue(null);
+
+        spnGradoDeterioro.getValueFactory().setValue(1);
+        lblCostoEstimado.setText("Costo estimado: $0");
+        lblMensajeInstrumento.setText("");
+        mostrarPanel(null);
+    }
+
+    @FXML
+    public void btnGuardarInstrumento(ActionEvent actionEvent) {
+        Instrumento instrumento;
+        try {
+            instrumento = construirInstrumentoDesdeFormulario();
+        } catch (IllegalArgumentException e) {
+            lblMensajeInstrumento.setText(mensajeError(e));
+            return;
+        }
+
+        boolean editando = instrumentoEnEdicion != null;
+        try {
+            if (editando) {
+                dao.actualizar(instrumento);
+
+                int indice = instrumentos.indexOf(instrumentoEnEdicion);
+                if (indice >= 0) {
+                    instrumentos.set(indice, instrumento);
+                } else {
+                    instrumentos.add(instrumento);
+                }
+            } else {
+                dao.insertar(instrumento);
+                instrumentos.add(instrumento);
+            }
+        } catch (PersistenciaException e) {
+            lblMensajeInstrumento.setText("Error al guardar: " + e.getMessage());
+            return;
+        }
+
+        instrumentoEnEdicion = null;
+        txtCodigoRestauracion.setText(generarCodigo());
+        aplicarFiltro();
+        actualizarResumen();
+        btnLimpiarFormulario(null);
+        lblMensajeInstrumento.setText(editando
+                ? "Instrumento actualizado correctamente."
+                : "Instrumento guardado correctamente.");
 
     }
 
-    @Override
-    public void actualizar(Instrumento instrumento) throws PersistenciaException {
-
+    private void cargarClientes() {
+        try {
+            clientes.setAll(clienteDao.obtenerTodos());
+        } catch (PersistenciaException e) {
+            lblMensajeCliente.setText("No se pudieron cargar los clientes: " + e.getMessage());
+        }
     }
 
-    @Override
-    public void eliminar(Instrumento instrumento) throws PersistenciaException {
-
+    private void cargarInstrumentos() {
+        try {
+            instrumentos.setAll(dao.obtenerTodos());
+        } catch (PersistenciaException e) {
+            lblMensajeInstrumento.setText("No se pudieron cargar los instrumentos: " + e.getMessage());
+        }
+        aplicarFiltro();
     }
 
-    private void obtenerClientes(List<Cliente> lista){
-        cmbSelCliente.getItems().setAll(lista);
+    private String generarCodigo() {
+        int anio = LocalDate.now().getYear() % 100;
+        String prefijo = String.format("LDT-%02d-", anio);
+
+        int mayor = 0;
+        for (Instrumento i : instrumentos) {
+            String codigo = i.getCodigo();
+            if (codigo.startsWith(prefijo)) {
+                try {
+                    mayor = Math.max(mayor, Integer.parseInt(codigo.substring(prefijo.length())));
+                } catch (NumberFormatException ignored) {
+
+                }
+            }
+        }
+        return prefijo + String.format("%04d", mayor + 1);
     }
 
 
+
+    //Validadores
+    private static int parseEntero(String valor, String campo) {
+        try {
+            return Integer.parseInt(valor == null ? "" : valor.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El campo " + campo + " debe ser un número entero.");
+        }
+    }
+
+    private static String mensajeError(IllegalArgumentException e) {
+        return e.getMessage() == null ? "Revisa los datos ingresados." : e.getMessage();
+    }
+
+    private Instrumento construirInstrumentoDesdeFormulario() {
+        Cliente cliente = cmbSelCliente.getValue();
+        if (cliente == null) {
+            throw new IllegalArgumentException("Debes seleccionar un cliente.");
+        }
+
+        Instrumento.TipoInstrumento tipo = cmbTipoInstrumento.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Debes seleccionar un tipo de instrumento.");
+        }
+
+        String codigo = instrumentoEnEdicion != null
+                ? instrumentoEnEdicion.getCodigo()
+                : txtCodigoRestauracion.getText().trim();
+        if (codigo.isEmpty()) {
+            codigo = generarCodigo();
+        }
+        codigo = Validaciones.validarCodigo(codigo);
+
+        String nombre = txtNombreInstrumento.getText();
+        String marca = txtMarca.getText();
+        int anio = parseEntero(txtAnioFabricacion.getText(), "año de fabricación");
+        int deterioro = spnGradoDeterioro.getValue();
+
+        if (txtFechaIngreso.getValue() == null) {
+            throw new IllegalArgumentException("La fecha de ingreso es obligatoria.");
+        }
+        String fecha = Validaciones.SALIDA.format(txtFechaIngreso.getValue());
+
+        Instrumento instrumento;
+        switch (tipo) {
+            case CUERDA -> {
+                if (cmbTipoEncordado.getValue() == null) {
+                    throw new IllegalArgumentException("Debes seleccionar el tipo de encordado.");
+                }
+                int numCuerdas = parseEntero(txtNumeroCuerdas.getText(), "número de cuerdas");
+                instrumento = new CuerdaAntigua(codigo, nombre, marca, anio, deterioro, fecha,
+                        cliente.getRut(), cmbTipoEncordado.getValue().getDescripcion(), numCuerdas);
+            }
+            case VIENTO -> {
+                if (cmbSistemaLlaves.getValue() == null) {
+                    throw new IllegalArgumentException("Debes seleccionar el sistema de llaves.");
+                }
+                int numLlaves = parseEntero(txtNumeroLlaves.getText(), "número de llaves");
+                instrumento = new VientoMadera(codigo, nombre, marca, anio, deterioro, fecha,
+                        cliente.getRut(), cmbSistemaLlaves.getValue().getDescripcion(), numLlaves);
+            }
+            case PERCUSION -> {
+                if (cmbTipoParche.getValue() == null) {
+                    throw new IllegalArgumentException("Debes seleccionar el tipo de parche.");
+                }
+                int diametro = parseEntero(txtDiametroParche.getText(), "diámetro");
+                instrumento = new PercusionAntigua(codigo, nombre, marca, anio, deterioro, fecha,
+                        cliente.getRut(), cmbTipoParche.getValue().getDescripcion(), diametro);
+            }
+            default -> throw new IllegalArgumentException("Tipo de instrumento no soportado.");
+        }
+
+            if (instrumentoEnEdicion != null) {
+           instrumento.restaurarEstado(instrumentoEnEdicion.getEstado());
+        }
+        return instrumento;
+    }
 }

@@ -40,8 +40,8 @@ public class CuerdaAntigua extends Instrumento{
     private TipoEncordado encordado; // (tripa, nylon,acero)
     private int numCuerdas; // 4 a 12
 
-    public CuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String encordado, int numCuerdas) {
-        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
+    public CuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String rutCliente, String encordado, int numCuerdas) {
+        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, rutCliente);
         setEncordado(encordado);
         setNumCuerdas(numCuerdas);
     }

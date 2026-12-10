@@ -68,7 +68,6 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return "nombre=" + nombre + '\'' +
-                "rut='" + rut;
+        return nombre + " (" + rut + ")";
     }
 }

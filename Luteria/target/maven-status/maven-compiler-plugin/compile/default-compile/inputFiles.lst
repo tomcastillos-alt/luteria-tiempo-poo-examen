@@ -8,6 +8,7 @@ C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\exa
 C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\dao\ClienteDao.java
 C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\dao\ClienteDaoImpl.java
 C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\dao\InstrumentoDao.java
+C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\dao\JdbcInstrumentoDao.java
 C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\dao\PersistenciaException.java
 C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\model\Cliente.java
 C:\Users\limag\Documents\luteria-tienpo-poo-examen\Luteria\src\main\java\org\example\luteria\model\model\CuerdaAntigua.java
