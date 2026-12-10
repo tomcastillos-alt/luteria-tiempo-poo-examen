@@ -1,36 +1,310 @@
-.root{
-    -fx-text-fill: black;
-    -fx-background-color: whitesmoke;
-    -fx-font: sans-serif;
+/* ============================================================
+   Luteria Tiempo - tema "limpio"
+   Minimalista, claro, sin gradientes ni sombras fuertes.
+   Mantiene las clases del proyecto:
+   root, titulo, textoDestacado, textoSecundario, campoLectura,
+   subtarjeta-tipo, btnRegistrar, btnBorrar, btnSecundario.
+   ============================================================ */
+
+.root {
+    -color-fondo: #F7F7F8;
+    -color-tarjeta: #FFFFFF;
+    -color-texto: #1F2329;
+    -color-texto-suave: #6B7280;
+    -color-borde: #E3E5E8;
+    -color-acento: #2563EB;
+    -color-exito: #15803D;
+    -color-peligro: #B91C1C;
+
+    -fx-base: #F7F7F8;
+    -fx-background: -color-fondo;
+    -fx-control-inner-background: #FFFFFF;
+    -fx-accent: -color-acento;
+    -fx-focus-color: -color-acento;
+    -fx-faint-focus-color: rgba(37, 99, 235, 0.15);
+    -fx-selection-bar: #DBEAFE;
+    -fx-selection-bar-non-focused: #EEF2F6;
+
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -color-fondo;
+    -fx-text-fill: -color-texto;
 }
 
-.root:hover{
-    -fx-text-fill: white;
-    -fx-background-color: whitesmoke;
+/* ---------- Tipografía ---------- */
+.titulo {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
 }
 
-.root-header{
-    -fx-text-fill: white;
-    -fx-background-color: whitesmoke;
+.textoDestacado {
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
 }
 
-.root-header:hover{
-    -fx-text-fill: white;
-    -fx-background-color: whitesmoke;
+.textoSecundario {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto-suave;
 }
 
-.root-body{
-    -fx-text-fill: white;
-    -fx-background-color: whitesmoke;
+.label {
+    -fx-text-fill: -color-texto;
 }
 
-.root-footer{
-    -fx-text-fill: white;
-    -fx-background-color: whitesmoke;
+/* ---------- Pestañas ---------- */
+.tab-pane {
+    -fx-background-color: -color-fondo;
+    -fx-tab-min-height: 32px;
 }
 
-.root-footer:hover{
-    -fx-text-fill: white;
-    -fx-background-color: whitesmoke;
+.tab-pane > .tab-header-area {
+    -fx-padding: 2 0 0 8;
 }
 
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent -color-borde transparent;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 4 12 4 12;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -color-texto-suave;
+    -fx-font-size: 13px;
+}
+
+.tab-pane .tab:hover .tab-label {
+    -fx-text-fill: #111827;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -color-acento transparent;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #111827;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: -color-fondo;
+}
+
+/* ---------- Tarjetas ---------- */
+.subtarjeta-tipo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+}
+
+.subtarjeta-tipo:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* ---------- Campos ---------- */
+.text-field,
+.text-area,
+.combo-box,
+.date-picker,
+.spinner {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: -color-texto;
+    -fx-prompt-text-fill: #9CA3AF;
+    -fx-padding: 4 6 4 6;
+}
+
+.text-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused,
+.spinner:focused {
+    -fx-border-color: -color-acento;
+    -fx-background-color: #FFFFFF;
+}
+
+.campoLectura {
+    -fx-font-size: 14px;
+    -fx-background-color: #F3F4F6;
+    -fx-border-color: -color-borde;
+}
+
+.text-area .content {
+    -fx-background-color: #FFFFFF;
+}
+
+.text-area.campoLectura .content {
+    -fx-background-color: #F3F4F6;
+}
+
+/* ComboBox */
+.combo-box .list-cell {
+    -fx-text-fill: -color-texto;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: #F3F4F6;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #DBEAFE;
+    -fx-text-fill: #1E3A8A;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -btn-bg: #FFFFFF;
+    -btn-bg-hover: #F3F4F6;
+    -btn-border: #D6D9DE;
+    -btn-text: #374151;
+
+    -fx-background-color: -btn-bg;
+    -fx-border-color: -btn-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: -btn-text;
+    -fx-font-size: 13px;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -btn-bg-hover;
+}
+
+.button:pressed {
+    -fx-background-color: #E5E7EB;
+}
+
+.button:focused {
+    -fx-border-color: -color-acento;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.btnRegistrar {
+    -btn-text: -color-exito;
+    -btn-border: #86C39A;
+    -btn-bg-hover: #F0F9F3;
+}
+
+.btnBorrar {
+    -btn-text: -color-peligro;
+    -btn-border: #E3A6A6;
+    -btn-bg-hover: #FDF2F2;
+}
+
+.btnSecundario {
+    -btn-text: -color-acento;
+    -btn-border: #A9C1F5;
+    -btn-bg-hover: #F1F5FD;
+}
+
+/* ---------- Tablas ---------- */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F9FAFB;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent -color-borde transparent transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #4B5563;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 4 6 4;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #F1F2F4 transparent;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #F7F9FC;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #DBEAFE;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1E3A8A;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: -color-texto;
+    -fx-padding: 5 6 5 6;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #9CA3AF;
+}
+
+/* ---------- Separadores y barras ---------- */
+.separator .line {
+    -fx-border-color: -color-borde;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #D1D5DB;
+    -fx-background-radius: 8px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #9CA3AF;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Tooltips ---------- */
+.tooltip {
+    -fx-background-color: #111827;
+    -fx-text-fill: #F9FAFB;
+    -fx-background-radius: 4px;
+    -fx-font-size: 12px;
+}

@@ -1,6 +1,5 @@
-org\example\luteria\model\dao\ClienteDao.class
-org\example\luteria\model\controller\NuevoClienteController.class
-org\example\luteria\model\repository\Repository.class
 org\example\luteria\model\controller\ResumenTecnicoController.class
 org\example\luteria\model\utils\Paths.class
+org\example\luteria\model\dao\ClienteDao.class
+org\example\luteria\model\controller\NuevoClienteController.class
 org\example\luteria\model\dao\InstrumentoDao.class
