@@ -29,7 +29,7 @@ public class VientoMadera extends Instrumento{
 
             String tipo = valor.trim().toLowerCase();
             for (TipoLlave e: values()){
-                if (e.descripcion.equals(tipo)){
+                if (e.descripcion.equalsIgnoreCase(tipo)){
                     return e;
                 }
             }

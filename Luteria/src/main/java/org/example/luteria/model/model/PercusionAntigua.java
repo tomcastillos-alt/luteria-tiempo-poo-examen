@@ -12,7 +12,7 @@ public class PercusionAntigua extends Instrumento{
     public enum TipoParche {
         CUERO("Cuero natural"),
         PIEL("Piel sintetcia"),
-        MEMBRNA("Membrana mixta");
+        MEMBRANA("Membrana mixta");
         private final String descripcion;
 
         TipoParche(String descripcion){
@@ -29,7 +29,7 @@ public class PercusionAntigua extends Instrumento{
 
             String tipo = valor.trim().toLowerCase();
             for (TipoParche e: values()){
-                if (e.descripcion.equals(tipo)){
+                if (e.descripcion.equalsIgnoreCase(tipo)){
                     return e;
                 }
             }
