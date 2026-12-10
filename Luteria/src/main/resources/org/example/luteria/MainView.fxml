@@ -113,10 +113,10 @@
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="144.0" prefWidth="997.0">
                                  <children>
-                                    <VBox prefHeight="100.0" prefWidth="452.0" spacing="2.0">
+                                    <VBox prefHeight="134.0" prefWidth="697.0" spacing="2.0">
                                        <children>
                                           <Label text="Seleccionado: N/A" />
-                                          <Label prefHeight="18.0" prefWidth="450.0" text="Seleccione una fila para gestionar el estado o ver la ficha técnica del instrumento" />
+                                          <Label prefHeight="19.0" prefWidth="540.0" text="Seleccione una fila para gestionar el estado o ver la ficha técnica del instrumento" />
                                        </children>
                                        <HBox.margin>
                                           <Insets top="10.0" />
@@ -304,7 +304,7 @@
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="root" stylesheets="@estilos.css">
                                  <children>
-                                    <Label prefHeight="18.0" prefWidth="253.0" text="Previsualización de Presupuesto:" />
+                                    <Label prefHeight="19.0" prefWidth="336.0" text="Previsualización de Presupuesto:" />
                                     <Button fx:id="btnCalcularPresupuesto" mnemonicParsing="false" prefHeight="26.0" prefWidth="371.0" styleClass="btnSecundario" stylesheets="@estilos.css" text="Calcular Costo y Resumen Técnico " />
                                     <Label fx:id="lblCostoEstimado" prefHeight="18.0" prefWidth="534.0" text="Costo estimado: $0" textAlignment="RIGHT">
                                        <HBox.margin>
