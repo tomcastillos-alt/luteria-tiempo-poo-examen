@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -19,9 +20,9 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="631.0" prefWidth="1027.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.luteria.model.controller.MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="631.0" prefWidth="1027.0" styleClass="root" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.luteria.model.controller.MainController">
    <center>
-      <TabPane fx:id="tabPanePrincipal" prefHeight="602.0" prefWidth="674.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+      <TabPane fx:id="tabPanePrincipal" prefHeight="602.0" prefWidth="674.0" stylesheets="@estilos.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
           <Tab fx:id="tabPanelPrincipal" text="1. Panel de Instrumentos">
                <content>
@@ -29,18 +30,33 @@
                      <children>
                         <VBox prefHeight="200.0" prefWidth="100.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="95.0" prefWidth="977.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="95.0" prefWidth="977.0" styleClass="textoDestacado" stylesheets="@estilos.css">
                                  <children>
                                     <Label prefHeight="18.0" prefWidth="130.0" text="Buscar:" />
-                                    <TextField fx:id="txtBuscarInstrumento" prefHeight="26.0" prefWidth="166.0" />
+                                    <TextField fx:id="txtBuscarInstrumento" prefHeight="26.0" prefWidth="166.0">
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <HBox.margin>
+                                          <Insets right="5.0" />
+                                       </HBox.margin></TextField>
                                     <Label prefHeight="18.0" prefWidth="77.0" text="Tipo:" />
-                                    <ComboBox fx:id="cmbFiltroTipo" prefWidth="150.0" />
+                                    <ComboBox fx:id="cmbFiltroTipo" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets right="5.0" />
+                                       </HBox.margin></ComboBox>
                                     <Label prefHeight="18.0" prefWidth="137.0" text="Estado:" />
-                                    <ComboBox fx:id="cmbFiltroEstado" prefWidth="150.0" />
-                                    <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" text="Limpiar Filtros" />
+                                    <ComboBox fx:id="cmbFiltroEstado" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets right="15.0" />
+                                       </HBox.margin></ComboBox>
+                                    <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar Filtros" />
                                  </children>
+                                 <opaqueInsets>
+                                    <Insets left="5.0" right="5.0" />
+                                 </opaqueInsets>
                               </HBox>
-                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="textoDestacado" stylesheets="@estilos.css">
                                  <children>
                                     <Label prefHeight="18.0" prefWidth="305.0" text="Cupos activos en el taller:" />
                                     <Label fx:id="lblCupoCuerda" layoutX="10.0" layoutY="50.0" prefHeight="18.0" prefWidth="195.0" text="Cuerda Antigua: " />
@@ -61,7 +77,7 @@
                                     <Label fx:id="lblContadorTabla" text="MOSTRANDO 0 INSTRUMENTOS" />
                                  </children>
                               </HBox>
-                              <TableView prefHeight="203.0" prefWidth="1040.0">
+                              <TableView prefHeight="203.0" prefWidth="1040.0" stylesheets="@estilos.css">
                                 <columns>
                                   <TableColumn fx:id="colCodigo" prefWidth="138.3999908566475" text="Código" />
                                   <TableColumn fx:id="colInstumento" prefWidth="137.86666870117188" text="Instrumento" />
@@ -97,9 +113,9 @@
                                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                       </rowConstraints>
                                        <children>
-                                          <Button fx:id="btnVerResumen" mnemonicParsing="false" text="Ver Ficha Técnica" />
-                                          <Button fx:id="btnEliminarInstrumento" mnemonicParsing="false" text="Eliminar" GridPane.rowIndex="1" />
-                                          <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" text="Avanzar a Siguiente Estado" GridPane.rowIndex="2" />
+                                          <Button fx:id="btnVerResumen" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Ver Ficha Técnica" />
+                                          <Button fx:id="btnEliminarInstrumentoHistorial" mnemonicParsing="false" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar" GridPane.rowIndex="1" />
+                                          <Button fx:id="btnAvanzarEstadoHistorial" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Avanzar a Siguiente Estado" GridPane.rowIndex="2" />
                                        </children>
                                     </GridPane>
                                  </children>
@@ -117,15 +133,15 @@
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox prefHeight="213.0" prefWidth="997.0">
                            <children>
-                              <Label text="Datos Generales del Instrumento" />
-                              <GridPane prefWidth="882.0">
+                              <Label styleClass="titulo" stylesheets="@estilos.css" text="Datos Generales del Instrumento" />
+                              <GridPane hgap="10.0" prefWidth="882.0" styleClass="root" stylesheets="@estilos.css" vgap="5.0">
                                 <columnConstraints>
                                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="241.4000244140625" minWidth="10.0" prefWidth="159.79998779296875" />
+                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="334.20001220703125" minWidth="10.0" prefWidth="334.20001220703125" />
                                 </columnConstraints>
                                 <rowConstraints>
                                     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -137,7 +153,10 @@
                                     <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="3">
                                        <children>
                                           <ComboBox fx:id="cmbSelCliente" prefWidth="150.0" />
-                                          <Button fx:id="btnAgregarCliente" mnemonicParsing="false" text="Agregar Nuevo Cliente?" />
+                                          <Button fx:id="btnAgregarCliente" mnemonicParsing="false" styleClass="btnRegistrar" stylesheets="@estilos.css" text="Agregar Nuevo Cliente?">
+                                             <HBox.margin>
+                                                <Insets left="10.0" />
+                                             </HBox.margin></Button>
                                        </children>
                                     </HBox>
                                     <Label text="Código Restauración:" />
@@ -165,14 +184,18 @@
                               <Insets top="5.0" />
                            </VBox.margin>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox prefHeight="207.0" prefWidth="997.0">
                            <children>
-                              <Label prefHeight="18.0" prefWidth="236.0" text="Especificaciones Técnicas por Tipo:" />
+                              <Label prefHeight="30.0" prefWidth="576.0" stylesheets="@estilos.css" text="Especificaciones Técnicas por Tipo:">
+                                 <styleClass>
+                                    <String fx:value="label" />
+                                    <String fx:value="titulo" />
+                                 </styleClass></Label>
                               <HBox prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <VBox prefHeight="100.0" prefWidth="1091.0">
+                                    <VBox prefHeight="100.0" prefWidth="426.0">
                                        <children>
-                                          <GridPane>
+                                          <GridPane prefHeight="101.0" prefWidth="250.0" stylesheets="@estilos.css">
                                             <columnConstraints>
                                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -184,7 +207,7 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                              <children>
-                                                <Label text="Cuerda Antigua: " />
+                                                <Label styleClass="textoSecundario" stylesheets="@estilos.css" text="Cuerda Antigua: " />
                                                 <Label text="Encordado: " GridPane.rowIndex="1" />
                                                 <Label text="N° Cuerdas: " GridPane.rowIndex="3" />
                                                 <ComboBox fx:id="cmbTipoEncordado" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -196,7 +219,7 @@
                                           <Insets right="10.0" />
                                        </HBox.margin>
                                     </VBox>
-                                    <VBox prefHeight="100.0" prefWidth="1135.0">
+                                    <VBox prefHeight="100.0" prefWidth="456.0" styleClass="root" stylesheets="@estilos.css">
                                        <children>
                                           <GridPane>
                                             <columnConstraints>
@@ -210,7 +233,7 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                              <children>
-                                                <Label text="Viento Madera: " />
+                                                <Label styleClass="textoSecundario" stylesheets="@estilos.css" text="Viento Madera: " />
                                                 <Label text="Sistema: " GridPane.rowIndex="1" />
                                                 <Label text="N° Llaves: " GridPane.rowIndex="3" />
                                                 <ComboBox fx:id="cmbSistemaLlaves" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -222,7 +245,7 @@
                                           <Insets right="10.0" />
                                        </HBox.margin>
                                     </VBox>
-                                    <VBox prefHeight="100.0" prefWidth="998.0">
+                                    <VBox prefHeight="100.0" prefWidth="462.0">
                                        <children>
                                           <GridPane>
                                             <columnConstraints>
@@ -236,7 +259,7 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                              <children>
-                                                <Label text="Percusión Antigua: " />
+                                                <Label prefHeight="20.0" prefWidth="154.0" styleClass="textoSecundario" stylesheets="@estilos.css" text="Percusión Antigua: " />
                                                 <Label text="Tipo Parche: " GridPane.rowIndex="1" />
                                                 <Label text="Diámetro (20-80 cm): " GridPane.rowIndex="3" />
                                                 <ComboBox fx:id="cmbTipoParche" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -246,27 +269,33 @@
                                        </children>
                                     </VBox>
                                  </children>
+                                 <padding>
+                                    <Insets top="5.0" />
+                                 </padding>
                               </HBox>
                            </children>
+                           <padding>
+                              <Insets top="10.0" />
+                           </padding>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox prefHeight="153.0" prefWidth="997.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="root" stylesheets="@estilos.css">
                                  <children>
                                     <Label prefHeight="18.0" prefWidth="253.0" text="Previsualización de Presupuesto:" />
-                                    <Button fx:id="btnCalcularPresupuesto" mnemonicParsing="false" text="Calcular Costo y Resumen Técnico " />
+                                    <Button fx:id="btnCalcularPresupuesto" mnemonicParsing="false" prefHeight="26.0" prefWidth="371.0" styleClass="btnSecundario" stylesheets="@estilos.css" text="Calcular Costo y Resumen Técnico " />
                                     <Label fx:id="lblCostoEstimado" prefHeight="18.0" prefWidth="534.0" text="Costo estimado: $0" textAlignment="RIGHT">
                                        <HBox.margin>
                                           <Insets left="10.0" right="10.0" />
                                        </HBox.margin></Label>
                                  </children>
                               </HBox>
-                              <TextArea editable="false" prefHeight="58.0" prefWidth="1027.0" text="Presione &quot;Calcular Costo y Resumen Técnico&quot; para previsualizar la ficha técnica del instrumento y un desglose del coste de la mano de obra." />
+                              <TextArea editable="false" prefHeight="58.0" prefWidth="1027.0" styleClass="campoLectura" stylesheets="@estilos.css" text="Presione &quot;Calcular Costo y Resumen Técnico&quot; para previsualizar la ficha técnica del instrumento y un desglose del coste de la mano de obra." />
                            </children>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox prefHeight="130.0" prefWidth="997.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="181.0" prefWidth="1027.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="110.0" prefWidth="997.0">
                                  <children>
                                     <Label fx:id="lblMensajeInstrumento" prefHeight="18.0" prefWidth="283.0" />
                                     <GridPane prefHeight="143.0" prefWidth="684.0">
@@ -280,8 +309,8 @@
                                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                       </rowConstraints>
                                        <children>
-                                          <Button fx:id="btnLimpiarFormulario" mnemonicParsing="false" text="Limpiar Formulario" GridPane.rowIndex="1" />
-                                          <Button fx:id="btnGuardarInstrumento" mnemonicParsing="false" text="Guardar Instrumento" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                          <Button fx:id="btnLimpiarFormulario" mnemonicParsing="false" styleClass="btnBorrar" stylesheets="@estilos.css" text="Limpiar Formulario" GridPane.rowIndex="1" />
+                                          <Button fx:id="btnGuardarInstrumento" mnemonicParsing="false" styleClass="btnRegistrar" stylesheets="@estilos.css" text="Guardar Instrumento" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                        </children>
                                     </GridPane>
                                  </children>
@@ -302,53 +331,15 @@
                         <Insets left="10.0" right="10.0" top="10.0" />
                      </padding>
                      <children>
-                        <Label prefHeight="17.0" prefWidth="292.0" text="Nuevo cliente custodio" textAlignment="CENTER" />
-                        <VBox pickOnBounds="false" prefHeight="160.0" prefWidth="846.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="textoDestacado" stylesheets="@estilos.css">
                            <children>
-                              <GridPane alignment="TOP_CENTER" prefHeight="198.0" prefWidth="846.0">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="289.2000274658203" minWidth="10.0" prefWidth="289.2000274658203" />
-                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="524.4000244140625" minWidth="10.0" prefWidth="425.59997253417964" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                 <children>
-                                    <Label text="RUT:" />
-                                    <Label text="Teléfono:" GridPane.rowIndex="1" />
-                                    <Label text="Nombre Completo:" GridPane.rowIndex="2" />
-                                    <Label text="Correo Electrónico:" GridPane.rowIndex="3" />
-                                    <Label text="Dirección:" GridPane.rowIndex="4" />
-                                    <TextField fx:id="txtRutCliente" GridPane.columnIndex="1" />
-                                    <TextField fx:id="txtTelefonoCliente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <TextField fx:id="txtNombreCompleto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                    <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                                 </children>
-                              </GridPane>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
-                           <children>
-                              <Label fx:id="lblMensajeCliente" snapToPixel="false" text="Label" />
-                              <Button fx:id="btnGuardarYRegistrarInstrumento" mnemonicParsing="false" text="Guardar y Registrar Instrumento" />
-                              <Button fx:id="btnGuardarCliente" mnemonicParsing="false" text="Guardar Cliente" />
-                              <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar" />
+                              <Label prefHeight="18.0" prefWidth="212.0" text="Clientes Registrados:" />
+                              <Label fx:id="lblTotalClientes" text="Total: 0 clientes" />
                            </children>
                         </HBox>
                         <VBox prefHeight="200.0" prefWidth="100.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label prefHeight="18.0" prefWidth="212.0" text="Clientes Registrados:" />
-                                    <Label fx:id="lblTotalClientes" text="Total: 0 clientes" />
-                                 </children>
-                              </HBox>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView prefHeight="200.0" prefWidth="200.0" stylesheets="@estilos.css">
                                 <columns>
                                   <TableColumn fx:id="colClienteNombre" prefWidth="154.3999908566475" text="Nombre" />
                                   <TableColumn fx:id="colClienteRut" prefWidth="207.9999542236328" text="RUT" />
@@ -362,17 +353,17 @@
                               </TableView>
                            </children>
                         </VBox>
+                        <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label fx:id="lblMensajeCliente" prefHeight="20.0" prefWidth="533.0" snapToPixel="false" />
+                              <Button fx:id="btnEliminarCliente" mnemonicParsing="false" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar Cliente" />
+                              <Button fx:id="btnRegistrarNuevoCliente" mnemonicParsing="false" styleClass="btnRegistrar" stylesheets="@estilos.css" text="Registrar Nuevo Cliente" />
+                              <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Limpiar Filtros" />
+                           </children>
+                        </HBox>
                         <VBox prefHeight="200.0" prefWidth="100.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label fx:id="lblTituloHistorial" prefHeight="18.0" prefWidth="259.0" text="HISTORIAL DE INSTRUMENTOS DE: " />
-                                    <Label fx:id="lblTotalPiezas" prefHeight="18.0" prefWidth="166.0" text="Total Piezas: " />
-                                    <Label fx:id="lblActivasTaller" prefHeight="18.0" prefWidth="214.0" text="Activas en el taller: " />
-                                    <Label fx:id="lblTotalInvertido" text="Total Invertido: " />
-                                 </children>
-                              </HBox>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView prefHeight="200.0" prefWidth="200.0" stylesheets="@estilos.css">
                                 <columns>
                                   <TableColumn fx:id="colHistCodigo" prefWidth="138.40001833438873" text="Código" />
                                   <TableColumn fx:id="colHistInstrumento" prefWidth="120.79995727539062" text="Instrumento" />
@@ -382,11 +373,27 @@
                                     <TableColumn fx:id="colHistCosto" prefWidth="169.333251953125" text="Costo" />
                                 </columns>
                               </TableView>
+                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="textoDestacado" stylesheets="@estilos.css">
+                                 <children>
+                                    <Label fx:id="lblTituloHistorial" prefHeight="18.0" prefWidth="259.0" text="HISTORIAL DE INSTRUMENTOS DE: " />
+                                    <Label fx:id="lblTotalPiezas" prefHeight="18.0" prefWidth="166.0" text="Total Piezas: " />
+                                    <Label fx:id="lblActivasTaller" prefHeight="18.0" prefWidth="214.0" text="Activas en el taller: " />
+                                    <Label fx:id="lblTotalInvertido" text="Total Invertido: " />
+                                 </children>
+                              </HBox>
                            </children>
                            <VBox.margin>
                               <Insets left="10.0" right="10.0" />
                            </VBox.margin>
                         </VBox>
+                        <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <Label fx:id="lblMensajeCliente1" prefHeight="20.0" prefWidth="533.0" snapToPixel="false" />
+                              <Button fx:id="btnEliminarInstrumento" mnemonicParsing="false" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar Instrumento" />
+                              <Button fx:id="btnAvanzarEstado" layoutX="915.0" layoutY="18.0" mnemonicParsing="false" styleClass="btnSecundario" stylesheets="@estilos.css" text="Avanzar a Siguiente Estado" />
+                           </children>
+                        </HBox>
+                        <VBox pickOnBounds="false" prefHeight="160.0" prefWidth="846.0" />
                      </children>
                   </VBox>
                </content>
@@ -401,3 +408,6 @@
       </TabPane>
    </center>
 </BorderPane>
+
+
+

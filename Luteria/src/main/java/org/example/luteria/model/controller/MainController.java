@@ -10,8 +10,15 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
+import org.example.luteria.model.dao.InstrumentoDao;
+import org.example.luteria.model.dao.PersistenciaException;
+import org.example.luteria.model.model.Cliente;
+import org.example.luteria.model.model.Instrumento;
 
-public class MainController {
+import java.awt.*;
+import java.util.List;
+
+public class MainController implements InstrumentoDao {
 
     @FXML
     private Button btnAgregarCliente;
@@ -44,13 +51,13 @@ public class MainController {
     private Button btnVerResumen;
 
     @FXML
-    private ComboBox<?> cmbFiltroEstado;
+    private ComboBox<String> cmbFiltroEstado;
 
     @FXML
     private ComboBox<?> cmbFiltroTipo;
 
     @FXML
-    private ComboBox<?> cmbSelCliente;
+    private ComboBox<Cliente> cmbSelCliente;
 
     @FXML
     private ComboBox<?> cmbSistemaLlaves;
@@ -65,58 +72,58 @@ public class MainController {
     private ComboBox<?> cmbTipoParche;
 
     @FXML
-    private TableColumn<?, ?> colClienteCorreo;
+    private TableColumn<Cliente, String> colClienteCorreo;
 
     @FXML
-    private TableColumn<?, ?> colClienteDir;
+    private TableColumn<Cliente, String> colClienteDir;
 
     @FXML
-    private TableColumn<?, ?> colClienteNombre;
+    private TableColumn<Cliente, String> colClienteNombre;
 
     @FXML
-    private TableColumn<?, ?> colClienteRut;
+    private TableColumn<Cliente, String> colClienteRut;
 
     @FXML
-    private TableColumn<?, ?> colClienteTel;
+    private TableColumn<Cliente, Integer> colClienteTel;
 
     @FXML
-    private TableColumn<?, ?> colCodigo;
+    private TableColumn<Instrumento, String> colCodigo;
 
     @FXML
-    private TableColumn<?, ?> colCosto;
+    private TableColumn<Instrumento, Integer> colCosto;
 
     @FXML
-    private TableColumn<?, ?> colEstado;
+    private TableColumn<Instrumento, String> colEstado;
 
     @FXML
-    private TableColumn<?, ?> colFechaIngreso;
+    private TableColumn<Instrumento, String> colFechaIngreso;
 
     @FXML
-    private TableColumn<?, ?> colHistCodigo;
+    private TableColumn<Instrumento, String> colHistCodigo;
 
     @FXML
-    private TableColumn<?, ?> colHistCosto;
+    private TableColumn<Instrumento, Integer> colHistCosto;
 
     @FXML
-    private TableColumn<?, ?> colHistEstado;
+    private TableColumn<Instrumento, String > colHistEstado;
 
     @FXML
-    private TableColumn<?, ?> colHistFecha;
+    private TableColumn<Instrumento, String> colHistFecha;
 
     @FXML
-    private TableColumn<?, ?> colHistInstrumento;
+    private TableColumn<Instrumento, String> colHistInstrumento;
 
     @FXML
-    private TableColumn<?, ?> colHistTipo;
+    private TableColumn<Instrumento, String> colHistTipo;
 
     @FXML
-    private TableColumn<?, ?> colInstumento;
+    private TableColumn<Instrumento, String> colInstumento;
 
     @FXML
-    private TableColumn<?, ?> colRutCustodio;
+    private TableColumn<Instrumento, String> colRutCustodio;
 
     @FXML
-    private TableColumn<?, ?> colTipo;
+    private TableColumn<Instrumento, String> colTipo;
 
     @FXML
     private Label lblActivasTaller;
@@ -200,9 +207,24 @@ public class MainController {
     private TextField txtNumeroLlaves;
 
 
-public void mensaje(String mensaje, boolean esError){
-        ///lblMensaje.setText(mensaje == null ? "" : mensaje);
-        ///lblMensaje.setTextFill(esError ? Color.RED : Color.GREEN);
-        ///lblMensaje.setVisible(mensaje != null && ! mensaje.isEmpty());
+
+    @Override
+    public List<Instrumento> obtenerTodos() throws PersistenciaException {
+        return List.of();
+    }
+
+    @Override
+    public void insertar(Instrumento instrumento) throws PersistenciaException {
+
+    }
+
+    @Override
+    public void actualizar(Instrumento instrumento) throws PersistenciaException {
+
+    }
+
+    @Override
+    public void eliminar(Instrumento instrumento) throws PersistenciaException {
+
     }
 }
