@@ -73,8 +73,6 @@ public class NuevoClienteController {
                 clienteDao.insertar(nuevoCliente);
             }
             this.clienteMemoria = nuevoCliente;
-            lblRegistroError.setVisible(true);
-            lblRegistroError.setText("Cliente guardado!");
             cerrar();
         }catch (IllegalArgumentException e){
             error(e.getMessage());
