@@ -65,4 +65,10 @@ public class Cliente {
         Validaciones.validarTexto(direccion,"dirección");
         this.direccion = direccion;
     }
+
+    @Override
+    public String toString() {
+        return "nombre=" + nombre + '\'' +
+                "rut='" + rut;
+    }
 }

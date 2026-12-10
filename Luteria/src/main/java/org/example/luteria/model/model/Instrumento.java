@@ -3,13 +3,35 @@ package org.example.luteria.model.model;
 import org.example.luteria.model.utils.Validaciones;
 
 public abstract class Instrumento implements Restaurable {
+
+    public enum TipoInstrumento {
+        CUERDA("Cuerda"),
+        VIENTO("Viento"),
+        PERCUSION("Percusión");
+
+        private final String descripcion;
+
+        TipoInstrumento(String descripcion) {
+            this.descripcion = descripcion;
+        }
+
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        @Override
+        public String toString() {
+            return descripcion;
+        }
+    }
+
     private final String codigo;
     private String nombre;
     private String marca;
     private int anioFabricacion; // 1700 a 2026
     private int gradoDeterioro; // 1 A 5
     private String fechaIngreso; // YY/MM/AAAA
-    private String estado = "INGRESADO A DIAGNÓSTICO";
+    private Validaciones.ConfigurarEstado estado = Validaciones.ConfigurarEstado.INGRESADO;
     private String rutCliente;
 
     protected Instrumento(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente) {
@@ -73,12 +95,11 @@ public abstract class Instrumento implements Restaurable {
     }
 
     public String getEstado() {
-        return estado;
+        return estado.getDescripcion();
     }
 
     public void setEstado(String nuevoEstado) {
-        Validaciones.validarEstado(this.estado,nuevoEstado);
-        this.estado = nuevoEstado.trim().toUpperCase();
+        this.estado = this.estado.validarEstado(nuevoEstado);
     }
 
     public String getRutCliente() {
