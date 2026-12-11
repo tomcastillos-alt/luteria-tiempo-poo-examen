@@ -26,6 +26,7 @@ org\example\luteria\model\model\Cliente.class
 org\example\luteria\model\model\CuerdaAntigua.class
 org\example\luteria\model\model\Restaurable.class
 org\example\luteria\model\controller\MainController$3.class
+org\example\luteria\model\controller\MainController$Accion.class
 org\example\luteria\model\dao\PersistenciaException.class
 org\example\luteria\model\model\PercusionAntigua.class
 org\example\luteria\model\dao\ClienteDaoImpl.class

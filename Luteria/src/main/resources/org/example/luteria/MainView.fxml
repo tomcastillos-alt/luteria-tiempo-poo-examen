@@ -283,7 +283,7 @@
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="110.0" prefWidth="997.0">
                                  <children>
-                                    <Label fx:id="lblMensajeInstrumento" prefHeight="18.0" prefWidth="283.0" />
+                                    <Label fx:id="lblMensajeInstrumento" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" />
                                     <GridPane prefHeight="143.0" prefWidth="684.0">
                                       <columnConstraints>
                                           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -342,7 +342,7 @@
                         </VBox>
                         <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <Label fx:id="lblMensajeCliente" prefHeight="20.0" prefWidth="533.0" snapToPixel="false" />
+                              <Label fx:id="lblMensajeCliente" maxWidth="Infinity" snapToPixel="false" wrapText="true" HBox.hgrow="ALWAYS" />
                               <Button mnemonicParsing="false" onAction="#btnEliminarCliente" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar Cliente" />
                               <Button mnemonicParsing="false" onAction="#btnRegistrarNuevoCliente" styleClass="btnRegistrar" stylesheets="@estilos.css" text="Registrar Nuevo Cliente" />
                               <Button mnemonicParsing="false" onAction="#btnLimpiarFiltros" styleClass="btnSecundario" stylesheets="@estilos.css" text="Limpiar Filtros" />
@@ -375,7 +375,7 @@
                         </VBox>
                         <HBox alignment="CENTER_RIGHT" fillHeight="false" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                            <children>
-                              <Label fx:id="lblMensajeCliente1" prefHeight="20.0" prefWidth="533.0" snapToPixel="false" />
+                              <Label fx:id="lblMensajeCliente1" maxWidth="Infinity" snapToPixel="false" wrapText="true" HBox.hgrow="ALWAYS" />
                               <Button mnemonicParsing="false" onAction="#btnEliminarInstrumento" styleClass="btnBorrar" stylesheets="@estilos.css" text="Eliminar Instrumento" />
                               <Button layoutX="915.0" layoutY="18.0" mnemonicParsing="false" onAction="#btnAvanzarEstado" styleClass="btnSecundario" stylesheets="@estilos.css" text="Avanzar a Siguiente Estado" />
                            </children>
