@@ -21,6 +21,7 @@ import org.example.luteria.model.utils.InstrumentoMapper;
 import org.example.luteria.model.utils.Paths;
 import org.example.luteria.model.utils.Validaciones;
 
+import javax.swing.*;
 import java.io.IOException;
 import java.time.LocalDate;
 
@@ -53,17 +54,6 @@ public class MainController {
     @FXML private Button btnEliminarInstrumentoHistorial;
     @FXML private Button btnAvanzarEstadoHistorial;
 
-    @FXML
-    private Button btnLimpiarFiltros;
-
-    @FXML
-    private Button btnLimpiarFiltrosPanel;
-
-    @FXML
-    private Button btnLimpiarFormulario;
-
-    @FXML
-    private Button btnRegistrarNuevoCliente;
 
     @FXML
     private Button btnVerResumen;
@@ -448,26 +438,20 @@ public class MainController {
 
     @FXML
     private void btnEliminarInstrumentoHistorial(ActionEvent e) {
-        Instrumento i = tblInstrumentos.getSelectionModel().getSelectedItem();
-        if (i == null) {
-            return;
-        }
-        if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
-            return;
-        }
-
-        try {
+        ejecutar(lblMensajeInstrumento, () -> {
+            Instrumento i = tblInstrumentos.getSelectionModel().getSelectedItem();
+            if (i == null) {
+                return;
+            }
+            if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
+                return;
+            }
             dao.eliminar(i);
-        } catch (PersistenciaException ex) {
-            lblMensajeInstrumento.setText("No se pudo eliminar: " + ex.getMessage());
-            return;
-        }
-        instrumentos.remove(i);
-        if (instrumentoEnEdicion == i){
-            boolean b = instrumentoEnEdicion == null;
-        }
-        aplicarFiltro();
-        lblMensajeInstrumento.setText("instrumentos eliminado correctamente");
+            instrumentos.remove(i);
+            aplicarFiltro();
+            lblMensajeInstrumento.setText("instrumentos eliminado correctamente");
+        });
+
     }
 
     @FXML
@@ -476,33 +460,39 @@ public class MainController {
     }
 
     private void avanzarEstadoInstrumento(Instrumento i, Label mensajes) {
-        if (i == null) {
-            return;
-        }
+        ejecutar(mensajes, () ->{
+            if (i == null) {
+                mensajes.setText("Selecciona un estado para cambiar de estado");
+                return;
+            }
 
-        Validaciones.ConfigurarEstado actual = Validaciones.ConfigurarEstado.configurar(i.getEstado());
-        Validaciones.ConfigurarEstado[] estados = Validaciones.ConfigurarEstado.values();
-        if (actual.ordinal() == estados.length - 1) {
-            return;
-        }
+            Validaciones.ConfigurarEstado actual = Validaciones.ConfigurarEstado.configurar(i.getEstado());
+            Validaciones.ConfigurarEstado[] estados = Validaciones.ConfigurarEstado.values();
+            if (actual.ordinal() == estados.length - 1) {
+                mensajes.setText("el estado ya esta en su etapa final");
+                return;
+            }
 
-        String estadoAnterior = i.getEstado();
-        i.setEstado(estados[actual.ordinal() + 1].getDescripcion());
+            String estadoAnterior = i.getEstado();
+            String nuevoEstado = estados[actual.ordinal() + 1].getDescripcion();
 
-        try {
-            dao.actualizar(i);
-        } catch (PersistenciaException ee) {
-            i.restaurarEstado(estadoAnterior);
-            mensajes.setText("No se pudo avanzar de estado: " + ee.getMessage());
-            return;
-        }
+            try {
+                i.setEstado(nuevoEstado);
+                dao.actualizar(i);
+            } catch (Exception e) {
+                i.setEstado(estadoAnterior);
+                throw e;
+            }
 
-        tblInstrumentos.refresh();
-        tblGestionInstrumentos.refresh();
-        actualizarBotones(i);
-        aplicarFiltro();
-        actualizarPanelClientes();
-        mensajes.setText("Estado actualizado a " + i.getEstado());
+            tblInstrumentos.refresh();
+            tblGestionInstrumentos.refresh();
+            actualizarBotones(i);
+            aplicarFiltro();
+            actualizarPanelClientes();
+            mensajes.setText("Estado actualizado a " + i.getEstado());
+
+        });
+
     }
 
     @FXML
@@ -529,7 +519,7 @@ public class MainController {
 
     @FXML
     public void btnAgregarCliente(ActionEvent actionEvent) {
-        try {
+        ejecutar(lblMensajeCliente, () ->{
             FXMLLoader loader = new FXMLLoader(getClass().getResource(Paths.NUEVO_CLIENTE));
             Scene scene = new Scene(loader.load());
             NuevoClienteController controlador = loader.getController();
@@ -544,63 +534,66 @@ public class MainController {
 
             Cliente nuevo = controlador.getClienteMemoria();
             if (nuevo != null) {
-                cmbSelCliente.getItems().add(nuevo);
+                if(!cmbSelCliente.getItems().contains(nuevo)){
+                    cmbSelCliente.getItems().add(nuevo);
+                }
                 cmbSelCliente.setValue(nuevo);
                 lblMensajeCliente.setText("Cliente registrado: " + nuevo.getNombre());
             }
-        } catch (IOException ee) {
-            throw new RuntimeException("No se pudo abrir el modal de cliente", ee);
-        }
+        });
     }
 
     @FXML
     void btnActualizarInstrumento(ActionEvent event) {
-        Instrumento seleccionado = tblInstrumentos.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            lblMensajeInstrumento.setText("Selecciona un instrumento de la tabla para editar.");
-            return;
-        }
-
-        instrumentoEnEdicion = seleccionado;
-
-        txtCodigoRestauracion.setText(seleccionado.getCodigo());
-        txtNombreInstrumento.setText(seleccionado.getNombre());
-        txtMarca.setText(seleccionado.getMarca());
-        txtAnioFabricacion.setText(String.valueOf(seleccionado.getAnioFabricacion()));
-        spnGradoDeterioro.getValueFactory().setValue(seleccionado.getGradoDeterioro());
-        txtFechaIngreso.setValue(LocalDate.parse(seleccionado.getFechaIngreso(), Validaciones.SALIDA));
-
-        cmbSelCliente.setValue(null);
-        for (Cliente c : cmbSelCliente.getItems()) {
-            if (c.getRut().equals(seleccionado.getRutCliente())) {
-                cmbSelCliente.setValue(c);
-                break;
+        ejecutar(lblMensajeInstrumento, () ->{
+            Instrumento seleccionado = tblInstrumentos.getSelectionModel().getSelectedItem();
+            if (seleccionado == null) {
+                lblMensajeInstrumento.setText("Selecciona un instrumento de la tabla para editar.");
+                return;
             }
-        }
 
-        Instrumento.TipoInstrumento tipo = tipoInstrumento(seleccionado);
-        cmbTipoInstrumento.setValue(tipo);
+            instrumentoEnEdicion = seleccionado;
 
-        switch (tipo) {
-            case CUERDA -> {
-                CuerdaAntigua cuerda = (CuerdaAntigua) seleccionado;
-                txtNumeroCuerdas.setText(String.valueOf(cuerda.getNumCuerdas()));
-                cmbTipoEncordado.setValue(CuerdaAntigua.TipoEncordado.configurar(cuerda.getEncordado()));
-            }
-            case VIENTO -> {
-                VientoMadera viento = (VientoMadera) seleccionado;
-                txtNumeroLlaves.setText(String.valueOf(viento.getNumLlave()));
-                cmbSistemaLlaves.setValue(VientoMadera.TipoLlave.configurar(viento.getSisteLlave()));
-            }
-            case PERCUSION -> {
-                PercusionAntigua percusion = (PercusionAntigua) seleccionado;
-                txtDiametroParche.setText(String.valueOf(percusion.getDiametroCm()));
-                cmbTipoParche.setValue(PercusionAntigua.TipoParche.configurar(percusion.getTipoParche()));
-            }
-        }
+            txtCodigoRestauracion.setText(seleccionado.getCodigo());
+            txtNombreInstrumento.setText(seleccionado.getNombre());
+            txtMarca.setText(seleccionado.getMarca());
+            txtAnioFabricacion.setText(String.valueOf(seleccionado.getAnioFabricacion()));
+            spnGradoDeterioro.getValueFactory().setValue(seleccionado.getGradoDeterioro());
+            txtFechaIngreso.setValue(LocalDate.parse(seleccionado.getFechaIngreso(), Validaciones.SALIDA));
 
-        tabPanePrincipal.getSelectionModel().select(tabRegistrarInstrumento);
-        lblMensajeInstrumento.setText("Editando " + seleccionado.getCodigo());
+            cmbSelCliente.setValue(null);
+            for (Cliente c : cmbSelCliente.getItems()) {
+                if (c.getRut().equals(seleccionado.getRutCliente())) {
+                    cmbSelCliente.setValue(c);
+                    break;
+                }
+            }
+
+            Instrumento.TipoInstrumento tipo = tipoInstrumento(seleccionado);
+            cmbTipoInstrumento.setValue(tipo);
+
+            switch (tipo) {
+                case CUERDA -> {
+                    CuerdaAntigua cuerda = (CuerdaAntigua) seleccionado;
+                    txtNumeroCuerdas.setText(String.valueOf(cuerda.getNumCuerdas()));
+                    cmbTipoEncordado.setValue(CuerdaAntigua.TipoEncordado.configurar(cuerda.getEncordado()));
+                }
+                case VIENTO -> {
+                    VientoMadera viento = (VientoMadera) seleccionado;
+                    txtNumeroLlaves.setText(String.valueOf(viento.getNumLlave()));
+                    cmbSistemaLlaves.setValue(VientoMadera.TipoLlave.configurar(viento.getSisteLlave()));
+                }
+                case PERCUSION -> {
+                    PercusionAntigua percusion = (PercusionAntigua) seleccionado;
+                    txtDiametroParche.setText(String.valueOf(percusion.getDiametroCm()));
+                    cmbTipoParche.setValue(PercusionAntigua.TipoParche.configurar(percusion.getTipoParche()));
+                }
+            }
+
+            tabPanePrincipal.getSelectionModel().select(tabRegistrarInstrumento);
+            lblMensajeInstrumento.setText("Editando " + seleccionado.getCodigo());
+        });
+
     }
 
     private Instrumento instrumentoFormulario(){
@@ -631,15 +624,12 @@ public class MainController {
 
     @FXML
     public void btnCalcularPresupuesto(ActionEvent actionEvent) {
-        try {
+        ejecutar(lblMensajeInstrumento, () ->{
             Instrumento instrumento = instrumentoFormulario();
             int costo = instrumento.calcularCostoRestauracion();
             lblCostoEstimado.setText(String.format("$ %,d CLP", costo));
             lblMensajeInstrumento.setText("Costo estimado para " + instrumento.getNombre());
-        } catch (IllegalArgumentException e) {
-            lblCostoEstimado.setText("-");
-            lblMensajeInstrumento.setText(InstrumentoMapper.mensajeError(e));
-        }
+        });
     }
 
     public void btnLimpiarFormulario(ActionEvent actionEvent) {
@@ -670,43 +660,30 @@ public class MainController {
 
     @FXML
     public void btnGuardarInstrumento(ActionEvent actionEvent) {
-        Instrumento instrumento;
-        try {
-            instrumento = instrumentoFormulario();
-        } catch (IllegalArgumentException e) {
-            lblMensajeInstrumento.setText(InstrumentoMapper.mensajeError(e));
-            return;
-        }
-
-        boolean editando = instrumentoEnEdicion != null;
-        try {
-            if (editando) {
-                dao.actualizar(instrumento);
-
+        ejecutar(lblMensajeInstrumento,() ->{
+            Instrumento auxiliar = instrumentoFormulario();
+            boolean editando = instrumentoEnEdicion != null;
+            if (editando){
+                dao.actualizar(auxiliar);
                 int indice = instrumentos.indexOf(instrumentoEnEdicion);
-                if (indice >= 0) {
-                    instrumentos.set(indice, instrumento);
-                } else {
-                    instrumentos.add(instrumento);
+                if (indice >= 0){
+                    instrumentos.set(indice,auxiliar);
                 }
-            } else {
-                dao.insertar(instrumento);
-                instrumentos.add(instrumento);
+            }else {
+                dao.insertar(auxiliar);
+                instrumentos.add(auxiliar);
             }
-        } catch (PersistenciaException e) {
-            lblMensajeInstrumento.setText("Error al guardar: " + e.getMessage());
-            return;
-        }
 
-        instrumentoEnEdicion = null;
-        aplicarFiltro();
-        actualizarResumen();
-        btnLimpiarFormulario(null);
-        lblMensajeInstrumento.setText(editando
-                ? "Instrumento actualizado correctamente."
-                : "Instrumento guardado correctamente.");
-
+            instrumentoEnEdicion = null;
+            aplicarFiltro();
+            actualizarResumen();
+            btnLimpiarFormulario(null);
+            lblMensajeInstrumento.setText(editando
+                    ? "Instrumento actualizado correctamente."
+                    : "Instrumento guardado correctamente.");
+        });
     }
+
 
     private void cargarClientes() {
         try {
@@ -730,37 +707,34 @@ public class MainController {
     //panel tres
     @FXML
     public void btnEliminarCliente(ActionEvent actionEvent) {
-        Cliente c = tblClientes.getSelectionModel().getSelectedItem();
-        if (c == null) {
-            lblMensajeCliente.setText("Selecciona un cliente de la tabla");
-            return;
-        }
+        ejecutar(lblMensajeCliente, () -> {
+            Cliente c = tblClientes.getSelectionModel().getSelectedItem();
+            if (c == null) {
+                lblMensajeCliente.setText("Selecciona un cliente de la tabla");
+                return;
+            }
 
-        boolean tieneInstrumentos = instrumentos.stream()
-                .anyMatch(i -> i.getRutCliente().equals(c.getRut()));
-        if (tieneInstrumentos) {
-            lblMensajeCliente.setText("No se puede eliminar: el cliente tiene instrumentos asociados");
-            return;
-        }
+            boolean tieneInstrumentos = instrumentos.stream()
+                    .anyMatch(i -> i.getRutCliente().equals(c.getRut()));
+            if (tieneInstrumentos) {
+                lblMensajeCliente.setText("No se puede eliminar: el cliente tiene instrumentos asociados");
+                return;
+            }
 
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Eliminar cliente");
-        confirmacion.setHeaderText(null);
-        confirmacion.setContentText("¿Eliminar a " + c.getNombre() + " (" + c.getRut() + ")?");
-        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
-            return;
-        }
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmacion.setTitle("Eliminar cliente");
+            confirmacion.setHeaderText(null);
+            confirmacion.setContentText("¿Eliminar a " + c.getNombre() + " (" + c.getRut() + ")?");
+            if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+                return;
+            }
 
-        try {
             clienteDao.eliminar(c);
-        } catch (PersistenciaException e) {
-            lblMensajeCliente.setText("No se pudo eliminar el cliente: " + e.getMessage());
-            return;
-        }
-
-        clientes.remove(c);
-        lblMensajeCliente.setText("Cliente eliminado correctamente");
-        actualizarPanelClientes();
+            clientes.remove(c);
+            cmbSelCliente.getItems().remove(c);
+            lblMensajeCliente.setText("Cliente eliminado correctamente");
+            actualizarPanelClientes();
+        });
     }
 
     @FXML
@@ -776,36 +750,36 @@ public class MainController {
     }
 
     public void btnEliminarInstrumento(ActionEvent actionEvent) {
-        Instrumento i = tblGestionInstrumentos.getSelectionModel().getSelectedItem();
-        if (i == null) {
-            lblMensajeCliente1.setText("Selecciona un instrumento del historial");
-            return;
-        }
-        if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
-            lblMensajeCliente1.setText("No se puede eliminar un instrumento ya devuelto");
-            return;
-        }
+        ejecutar(lblMensajeCliente1, () -> {
+            Instrumento i = tblGestionInstrumentos.getSelectionModel().getSelectedItem();
+            if (i == null) {
+                lblMensajeCliente1.setText("Selecciona un instrumento del historial");
+                return;
+            }
+            if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
+                lblMensajeCliente1.setText("No se puede eliminar un instrumento ya devuelto");
+                return;
+            }
 
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Eliminar instrumento");
-        confirmacion.setHeaderText(null);
-        confirmacion.setContentText("¿Eliminar el instrumento " + i.getCodigo() + " - " + i.getNombre() + "?");
-        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
-            return;
-        }
-
-        try {
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmacion.setTitle("Eliminar instrumento");
+            confirmacion.setHeaderText(null);
+            confirmacion.setContentText("¿Eliminar el instrumento " + i.getCodigo() + " - " + i.getNombre() + "?");
+            if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+                return;
+            }
             dao.eliminar(i);
-        } catch (PersistenciaException e) {
-            lblMensajeCliente1.setText("No se pudo eliminar el instrumento: " + e.getMessage());
-            return;
-        }
+            instrumentos.remove(i);
 
-        instrumentos.remove(i);
-        
-        aplicarFiltro();
-        actualizarPanelClientes();
-        lblMensajeCliente1.setText("Instrumento eliminado correctamente");
+            if (i.equals(instrumentoEnEdicion)){
+                btnLimpiarFormulario(null);
+            }
+
+            aplicarFiltro();
+            actualizarPanelClientes();
+            lblMensajeCliente1.setText("Instrumento eliminado correctamente");
+
+        });
     }
     @FXML
     public void btnAvanzarEstado(ActionEvent actionEvent) {
@@ -836,7 +810,6 @@ public class MainController {
             return;
         }
 
-
         lblTituloHistorial.setText("HISTORIAL DE INSTRUMENTOS DE: "
                 + cliente.getNombre() + " (" + cliente.getRut() + ")");
 
@@ -854,11 +827,25 @@ public class MainController {
         lblActivasTaller.setText("Activas en el taller: " + activas);
         lblTotalInvertido.setText(String.format("Total Invertido: $ %,d CLP", invertido));
 
-
     }
 
+    @FunctionalInterface
+    private interface Accion {
+        void run() throws Exception;
+    }
 
-
+    private void ejecutar(Label destino, Accion accion) {
+        destino.setText("");
+        try {
+            accion.run();
+        } catch (IllegalArgumentException e) {
+            destino.setText(InstrumentoMapper.mensajeError(e));
+        } catch (PersistenciaException e){
+            destino.setText("error en los datos: "+ e.getMessage());
+        }catch (Exception e) {
+            destino.setText("Error de inesperado: " + e.getMessage());
+        }
+    }
 }
 
 
