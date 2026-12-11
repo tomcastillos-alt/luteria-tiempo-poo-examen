@@ -54,7 +54,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>30</dataTypeSize>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
@@ -62,8 +62,9 @@
 <createdBy>ariox</createdBy>
 <createdTime>2026-12-09 22:23:23 UTC</createdTime>
 <ownerDesignName>MERE Luteria</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="true"/>
+<item key="4ECB2165-5320-B928-4D5D-1FB3CE5EB09C" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

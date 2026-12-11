@@ -24,7 +24,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="DF2ACE9D-A0C1-6F06-6F6F-9776F7FC05C9" otype="Table" vid="63EC6759-E710-57A8-6F70-30541EE56916">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="1366" y="284" width="415" height="285"/>
+<bounds x="1368" y="256" width="415" height="285"/>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="EDE07A13-EBBA-239B-3631-13FDD7C2C85C" otype="Table" vid="016C92C5-7050-9DA1-7341-67EDF302325F">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
@@ -38,7 +38,7 @@
 <lineWidth>1</lineWidth>
 <centerLabel class="oracle.dbtools.crest.model.design.Label">
 <site>1</site>
-<labelBounds x="-321" y="-61" width="160" height="30"/>
+<labelBounds x="-481" y="-91" width="160" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </centerLabel>
@@ -53,13 +53,13 @@
 <lineWidth>1</lineWidth>
 <centerLabel class="oracle.dbtools.crest.model.design.Label">
 <site>1</site>
-<labelBounds x="-157" y="-31" width="157" height="30"/>
+<labelBounds x="-313" y="-61" width="157" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </centerLabel>
 <points>
-<point x="1128" y="431"/>
-<point x="1366" y="431"/>
+<point x="1128" y="422"/>
+<point x="1368" y="422"/>
 </points>
 </Connector>
 </connectors>
