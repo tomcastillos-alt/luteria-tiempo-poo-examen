@@ -44,11 +44,11 @@ CREATE TABLE INSTRUMENTO
     estado_ins           VARCHAR2 (30)  NOT NULL ,
     tipo_ins             NUMBER (1)  NOT NULL ,
     fec_ingreso_ins      DATE  NOT NULL ,
-    encordado_cuerda_ins NUMBER (1) ,
+    encordado_cuerda_ins VARCHAR2 (30) ,
     num_cuerdas_ins      NUMBER (2) ,
-    tipo_parche_ins      NUMBER (1) ,
+    tipo_parche_ins      VARCHAR2 (30) ,
     diam_perc_ins        NUMBER (2) ,
-    siste_llave_ins      NUMBER (1) ,
+    siste_llave_ins      VARCHAR2 (30) ,
     num_llave_ins        NUMBER (2)
 )
 ;
