@@ -29,7 +29,7 @@ public class VientoMadera extends Instrumento{
 
             String tipo = valor.trim().toLowerCase();
             for (TipoLlave e: values()){
-                if (e.descripcion.equals(tipo)){
+                if (e.descripcion.equalsIgnoreCase(tipo)){
                     return e;
                 }
             }
@@ -40,8 +40,8 @@ public class VientoMadera extends Instrumento{
     private TipoLlave sisteLlave; //boehm, alemán y simple
     private int numLlave; // 0 a 25
 
-    public VientoMadera(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String sisteLlave, int numLlave) {
-        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
+    public VientoMadera(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String rutCliente, String sisteLlave, int numLlave) {
+        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso,rutCliente);
         setSisteLlave(sisteLlave);
         setNumLlave(numLlave);
     }

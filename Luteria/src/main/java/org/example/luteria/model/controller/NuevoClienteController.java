@@ -10,8 +10,7 @@ import org.example.luteria.model.dao.ClienteDaoImpl;
 import org.example.luteria.model.dao.PersistenciaException;
 import org.example.luteria.model.model.Cliente;
 
-import java.awt.event.ActionEvent;
-import java.util.List;
+
 
 public class NuevoClienteController {
 
@@ -58,7 +57,7 @@ public class NuevoClienteController {
     }
 
     @FXML
-    private void onGuardarCliente(){
+    public void onGuardarCliente(){
         lblRegistroError.setVisible(false);
 
         try{
@@ -82,7 +81,7 @@ public class NuevoClienteController {
     }
 
     @FXML
-    private void onCancelar(){
+    public void onCancelar(){
         cerrar();
     }
 

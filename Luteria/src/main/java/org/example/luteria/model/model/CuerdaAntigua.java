@@ -9,7 +9,7 @@ public class CuerdaAntigua extends Instrumento{
     private static final int MINUTO = 180;
 
     public enum TipoEncordado {
-        TRIPA("Nylon"),
+        TRIPA("Tripa"),
         NYLON("Nylon"),
         ACERO("Acero");
         private final String descripcion;
@@ -23,12 +23,13 @@ public class CuerdaAntigua extends Instrumento{
             return descripcion;
         }
 
+
         public static TipoEncordado configurar(String valor){
             Validaciones.validarTexto(valor,"encordado");
 
             String tipo = valor.trim().toLowerCase();
             for (TipoEncordado e: values()){
-                if (e.descripcion.equals(tipo)){
+                if (e.descripcion.equalsIgnoreCase(tipo)){
                     return e;
                 }
             }
@@ -39,8 +40,8 @@ public class CuerdaAntigua extends Instrumento{
     private TipoEncordado encordado; // (tripa, nylon,acero)
     private int numCuerdas; // 4 a 12
 
-    public CuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String encordado, int numCuerdas) {
-        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
+    public CuerdaAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String rutCliente, String encordado, int numCuerdas) {
+        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, rutCliente);
         setEncordado(encordado);
         setNumCuerdas(numCuerdas);
     }
