@@ -68,24 +68,27 @@
             <TextField fx:id="txtDirRegistro" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
          <VBox.margin>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            <Insets bottom="10.0" left="25.0" right="15.0" top="10.0" />
          </VBox.margin>
       </GridPane>
       <HBox prefHeight="130.0" prefWidth="600.0">
          <children>
             <GridPane prefHeight="138.0" prefWidth="580.0">
               <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="243.5999755859375" minWidth="10.0" prefWidth="218.79998779296875" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="187.4000244140625" minWidth="10.0" prefWidth="168.20001220703125" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="292.0" minWidth="10.0" prefWidth="292.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="187.4000244140625" minWidth="10.0" prefWidth="139.20001220703125" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="148.79998779296875" minWidth="10.0" prefWidth="148.79998779296875" />
               </columnConstraints>
               <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label fx:id="lblRegistroError" prefHeight="18.0" prefWidth="253.0" text="Todos los campos son obligatorios" />
-                  <Button fx:id="btnCancelarRegistro" mnemonicParsing="false" onAction="#onCancelar" styleClass="btnBorrar" stylesheets="@estilos.css" text="Cancelar" GridPane.columnIndex="1" />
+                  <Label fx:id="lblRegistroError" prefHeight="19.0" prefWidth="282.0" text="Todos los campos son obligatorios">
+                     <GridPane.margin>
+                        <Insets left="20.0" />
+                     </GridPane.margin></Label>
+                  <Button fx:id="btnCancelarRegistro" mnemonicParsing="false" prefHeight="27.0" prefWidth="102.0" styleClass="btnBorrar" stylesheets="@estilos.css" text="Cancelar" GridPane.columnIndex="1" />
                   <Button fx:id="btnGuardarClienteRegistro" mnemonicParsing="false" onAction="#onGuardarCliente" styleClass="btnRegistrar" stylesheets="@estilos.css" text="Guardar cliente" GridPane.columnIndex="2" />
                </children>
                <HBox.margin>

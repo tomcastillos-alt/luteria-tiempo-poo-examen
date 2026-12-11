@@ -1,44 +1,62 @@
 .root{
-    -color-fondo: #f6f6f6;
-    -color-tarjeta: white;
-    -color-borde: #000000;
+    -color-fondo: #ffffff;
+    -color-tarjeta: #FFFFFF;
+    -color-alt: #F3ECE1;
+    -color-borde: #D8CFC2;
+    -accent-main: #1D5B9B;
+    -accent-hover: #154373;
+    -accent-alt: #E6F0FA;
 
 
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    -fx-font-size: 15px;
+    -fx-background-color: -color-fondo;
 
+}
 
-    -fxfont-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
-    -fxfont-size: 15px;
-    -fxbackground-color: -color-fondo;
-
+.label, .button, .text-field, .combo-box, .tab, .table-row-cell, .tabpanel {
+    -fx-font-family: "Segoe UI";
 }
 .tab-pane{
-    -fxbackground-color: #ffffff;
+    -fxbackground-color: -color-fondo;
 }
 
-.tab-pane .tab::selection{
-    -fxbackground-color: #edfba7;
+.tab-pane .tab-header-area .tab-header-background {
+    -fxbackground-color: -color-alt;
 }
+
+.tab-pane .tab{
+    -fx-background-color: #EAE1D3;
+    -fx-background-radius: 6px 6px 0 0;
+}
+
+.tab-pane .tab:selected .tab-label{
+    -fx-background-color: -accent-main;
+    -fx-text-fill: #f6f6f6;
+}
+
 
 .titulo{
-    -font-family: Segoe UI;
+    -font-family: "Segoe UI";
     -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
 .textoDestacado{
     -fx-font-weight: bold;
-    -font-family: Segoe UI;
+    -font-family: "Segoe UI";
 }
 
 .textoSecundario{
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -font-family: Segoe UI;
+    -font-family: "Segoe UI";
 }
 
 
 .campoLectura{
     -fx-font-size: 14px;
+    -font-family: "Segoe UI";
     -fx-background-color: #F0EAE1;
 }
 
@@ -48,6 +66,7 @@
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
     -fx-padding: 10px;
+    -font-family: "Segoe UI";
 }
 
 
@@ -58,13 +77,14 @@
 
 
 .table-view {
-    -fx-background-color: white;
-    -fx-border-color: black;
-    -fx-border-radius: 6px;
+    -fx-background-color: -color-tarjeta;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 4px;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #EFE7DC;
+    -fx-background-color: -color-tarjeta;
+    -fx-border-color: -color-borde;
 }
 
 .table-view .column-header .label {
@@ -74,7 +94,17 @@
 
 .table-row-cell:hover {
     -fx-background-color: #F3D9C6;
-    -fx-text-fill: #000000;
+    -fx-text-fill: -accent-hover;
+    -font-family: "Segoe UI";
+}
+
+.combo-box, .spinner, .date-picker, .textarea, .text-field, .table-view .column-header-background, .table-view .column-header-background .filler {
+    -fx-background-color: -color-tarjeta;
+    -font-family: "Segoe UI";
+    -fx-border-color: -accent-main;
+    -fx-border-width: 1 px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
 }
 
 .btnRegistrar{
