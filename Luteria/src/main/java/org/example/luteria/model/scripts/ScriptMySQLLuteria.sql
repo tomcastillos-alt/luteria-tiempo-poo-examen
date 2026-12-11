@@ -40,11 +40,11 @@ CREATE TABLE INSTRUMENTO
     estado_ins           VARCHAR(30)  NOT NULL,
     tipo_ins             TINYINT      NOT NULL,
     fec_ingreso_ins      DATE         NOT NULL,
-    encordado_cuerda_ins TINYINT      NULL,
+    encordado_cuerda_ins VARCHAR(30)     NULL,
     num_cuerdas_ins      TINYINT      NULL,
-    tipo_parche_ins      TINYINT      NULL,
+    tipo_parche_ins      VARCHAR(30)      NULL,
     diam_perc_ins        TINYINT      NULL,
-    siste_llave_ins      TINYINT      NULL,
+    siste_llave_ins      VARCHAR(30)     NULL,
     num_llave_ins        TINYINT      NULL,
 
     CONSTRAINT INSTRUMENTO_DETERIORO_CK CHECK (deterioro_ins BETWEEN 1 AND 5),
@@ -86,4 +86,3 @@ DELIMITER ;
 
 
 -- Inserts
-
