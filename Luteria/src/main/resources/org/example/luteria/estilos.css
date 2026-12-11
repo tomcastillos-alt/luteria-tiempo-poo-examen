@@ -100,6 +100,7 @@
 
 .combo-box, .spinner, .date-picker, .textarea, .text-field, .table-view .column-header-background, .table-view .column-header-background .filler {
     -fx-background-color: -color-tarjeta;
+    -font-family: "Segoe UI";
     -fx-border-color: -accent-main;
     -fx-border-width: 1 px;
     -fx-border-radius: 5px;

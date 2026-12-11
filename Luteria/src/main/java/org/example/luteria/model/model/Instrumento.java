@@ -34,14 +34,13 @@ public abstract class Instrumento implements Restaurable {
     private Validaciones.ConfigurarEstado estado = Validaciones.ConfigurarEstado.INGRESADO;
     private String rutCliente;
 
-    protected Instrumento(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente) {
+    protected Instrumento(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String rutCliente) {
         this.codigo = Validaciones.validarCodigo(codigo);
         setNombre(nombre);
         setMarca(marca);
         setAnioFabricacion(anioFabricacion);
         setGradoDeterioro(gradoDeterioro);
         setFechaIngreso(fechaIngreso);
-        setEstado(estado);
         setRutCliente(rutCliente);
     }
 
@@ -122,5 +121,9 @@ public abstract class Instrumento implements Restaurable {
     @Override
     public String obtenerResumenTecnico() {
         return "";
+    }
+
+    public void restaurarEstado(String estado) {
+        this.estado = Validaciones.ConfigurarEstado.configurar(estado);
     }
 }

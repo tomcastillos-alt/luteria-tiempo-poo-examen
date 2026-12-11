@@ -12,7 +12,7 @@ public class PercusionAntigua extends Instrumento{
     public enum TipoParche {
         CUERO("Cuero natural"),
         PIEL("Piel sintetcia"),
-        MEMBRNA("Membrana mixta");
+        MEMBRANA("Membrana mixta");
         private final String descripcion;
 
         TipoParche(String descripcion){
@@ -29,7 +29,7 @@ public class PercusionAntigua extends Instrumento{
 
             String tipo = valor.trim().toLowerCase();
             for (TipoParche e: values()){
-                if (e.descripcion.equals(tipo)){
+                if (e.descripcion.equalsIgnoreCase(tipo)){
                     return e;
                 }
             }
@@ -41,8 +41,8 @@ public class PercusionAntigua extends Instrumento{
     private int diametroCm; // 20 a 80
 
 
-    public PercusionAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String estado, String rutCliente, String tipoParche, int diametroCm) {
-        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, estado, rutCliente);
+    public PercusionAntigua(String codigo, String nombre, String marca, int anioFabricacion, int gradoDeterioro, String fechaIngreso, String rutCliente, String tipoParche, int diametroCm) {
+        super(codigo, nombre, marca, anioFabricacion, gradoDeterioro, fechaIngreso, rutCliente);
         setTipoParche(tipoParche);
         setDiametroCm(diametroCm);
     }
