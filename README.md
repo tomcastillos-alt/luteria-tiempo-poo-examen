@@ -2,7 +2,7 @@
 
 Aplicación de escritorio desarrollada en **Java** y **JavaFX** con persistencia en **MySQL** para la gestión integral de un taller especializado en la restauración de instrumentos musicales antiguos (cuerda antigua, viento madera y percusión antigua).
 > Devs:
-> Tomás Castillo
+> Tomás Castillo -
 > Stevens Limage
 > 
 ## Descripción del Proyecto
