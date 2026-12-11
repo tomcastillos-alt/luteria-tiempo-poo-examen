@@ -1,11 +1,14 @@
 org\example\luteria\model\application\App.class
 org\example\luteria\model\model\Instrumento$TipoInstrumento.class
 org\example\luteria\model\model\Instrumento.class
+org\example\luteria\model\utils\InstrumentoMapper.class
+org\example\luteria\model\utils\InstrumentoMapper$datos.class
 org\example\luteria\model\utils\Validaciones$ConfigurarEstado.class
 org\example\luteria\model\model\PercusionAntigua$TipoParche.class
 org\example\luteria\model\dao\ClienteDao.class
 org\example\luteria\model\controller\NuevoClienteController.class
 module-info.class
+org\example\luteria\model\utils\InstrumentoMapper$1.class
 org\example\luteria\model\model\VientoMadera.class
 org\example\luteria\model\model\VientoMadera$TipoLlave.class
 org\example\luteria\model\controller\MainController$2.class

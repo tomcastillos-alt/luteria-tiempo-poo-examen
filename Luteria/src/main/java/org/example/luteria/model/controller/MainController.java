@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import org.example.luteria.model.dao.*;
 import org.example.luteria.model.model.*;
+import org.example.luteria.model.utils.InstrumentoMapper;
 import org.example.luteria.model.utils.Paths;
 import org.example.luteria.model.utils.Validaciones;
 
@@ -89,7 +90,13 @@ public class MainController {
     private ComboBox<PercusionAntigua.TipoParche> cmbTipoParche;
 
     @FXML
+    private TableView<Cliente> tblClientes;
+
+    @FXML
     private TableView<Instrumento> tblInstrumentos;
+
+    @FXML
+    private TableView<Instrumento> tblGestionInstrumentos;
 
     @FXML
     private TableColumn<Cliente, String> colClienteCorreo;
@@ -104,7 +111,7 @@ public class MainController {
     private TableColumn<Cliente, String> colClienteRut;
 
     @FXML
-    private TableColumn<Cliente, Integer> colClienteTel;
+    private TableColumn<Cliente, String> colClienteTel;
 
     @FXML
     private TableColumn<Instrumento, String> colCodigo;
@@ -243,6 +250,10 @@ public class MainController {
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
     private Instrumento instrumentoEnEdicion;
 
+    private FilteredList<Instrumento> historial;
+
+
+
     @FXML
     private void initialize(){
         cmbFiltroEstado.getItems().setAll(Validaciones.ConfigurarEstado.values());
@@ -286,8 +297,15 @@ public class MainController {
         cmbSelCliente.setItems(clientes);
 
         configurarTabla();
+        configurarTablaClientes();
+        configurarTablaHistorial();
         filtro = new FilteredList<>(instrumentos, instrumento -> true);
         tblInstrumentos.setItems(filtro);
+        historial = new FilteredList<>(instrumentos, i -> false);
+        tblGestionInstrumentos.setItems(historial);
+        tblClientes.setItems(clientes);
+        tblClientes.getSelectionModel().selectedItemProperty()
+                .addListener((o, a, c) -> actualizarPanelClientes());
 
         configurarSeleccion();
 
@@ -307,7 +325,7 @@ public class MainController {
         cargarInstrumentos();
 
         txtCodigoRestauracion.setEditable(false);
-        txtCodigoRestauracion.setText(generarCodigo());
+        txtCodigoRestauracion.setText(InstrumentoMapper.generarCodigo(instrumentos));
 
 
     }
@@ -322,6 +340,23 @@ public class MainController {
         colTipo.setCellValueFactory(c -> new ReadOnlyStringWrapper(tipoInstrumento(c.getValue()).getDescripcion()));
 
         
+    }
+
+    private void configurarTablaClientes() {
+        colClienteNombre.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombre()));
+        colClienteRut.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getRut()));
+        colClienteTel.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTelefono()));
+        colClienteCorreo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getCorreo()));
+        colClienteDir.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getDireccion()));
+    }
+
+    private void configurarTablaHistorial() {
+        colHistCodigo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getCodigo()));
+        colHistInstrumento.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombre()));
+        colHistTipo.setCellValueFactory(c -> new ReadOnlyStringWrapper(tipoInstrumento(c.getValue()).getDescripcion()));
+        colHistFecha.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getFechaIngreso()));
+        colHistEstado.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getEstado()));
+        colHistCosto.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().calcularCostoRestauracion()));
     }
 
     private void configurarSeleccion() {
@@ -394,7 +429,11 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(Paths.RESUMEN_TECNICO));
             Scene scene = new Scene(loader.load());
             ResumenTecnicoController resumen = loader.getController();
-            resumen.setDatos(i, null);
+            Cliente cliente = clientes.stream()
+                    .filter(c -> c.getRut().equals(i.getRutCliente()))
+                    .findFirst()
+                    .orElse(null);
+            resumen.setDatos(i, cliente);
 
             Stage stage = new Stage();
             stage.initModality(Modality.APPLICATION_MODAL);
@@ -410,33 +449,60 @@ public class MainController {
     @FXML
     private void btnEliminarInstrumentoHistorial(ActionEvent e) {
         Instrumento i = tblInstrumentos.getSelectionModel().getSelectedItem();
-        if (i == null){
+        if (i == null) {
             return;
         }
-        if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())){
+        if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
+            return;
+        }
+
+        try {
+            dao.eliminar(i);
+        } catch (PersistenciaException ex) {
+            lblMensajeInstrumento.setText("No se pudo eliminar: " + ex.getMessage());
             return;
         }
         instrumentos.remove(i);
-        actualizarResumen();
+        if (instrumentoEnEdicion == i){
+            boolean b = instrumentoEnEdicion == null;
+        }
+        aplicarFiltro();
+        lblMensajeInstrumento.setText("instrumentos eliminado correctamente");
     }
 
     @FXML
     private void avanzarEstado(ActionEvent e) {
-        Instrumento i = tblInstrumentos.getSelectionModel().getSelectedItem();
-        if (i == null){
+        avanzarEstadoInstrumento(tblInstrumentos.getSelectionModel().getSelectedItem(), lblMensajeInstrumento);
+    }
+
+    private void avanzarEstadoInstrumento(Instrumento i, Label mensajes) {
+        if (i == null) {
             return;
         }
 
         Validaciones.ConfigurarEstado actual = Validaciones.ConfigurarEstado.configurar(i.getEstado());
         Validaciones.ConfigurarEstado[] estados = Validaciones.ConfigurarEstado.values();
-        if (actual.ordinal() == estados.length - 1){
+        if (actual.ordinal() == estados.length - 1) {
             return;
         }
 
+        String estadoAnterior = i.getEstado();
         i.setEstado(estados[actual.ordinal() + 1].getDescripcion());
+
+        try {
+            dao.actualizar(i);
+        } catch (PersistenciaException ee) {
+            i.restaurarEstado(estadoAnterior);
+            mensajes.setText("No se pudo avanzar de estado: " + ee.getMessage());
+            return;
+        }
+
         tblInstrumentos.refresh();
+        tblGestionInstrumentos.refresh();
         actualizarBotones(i);
-        actualizarResumen();
+        aplicarFiltro();
+        actualizarPanelClientes();
+        mensajes.setText("Estado actualizado a " + i.getEstado());
     }
 
     @FXML
@@ -537,21 +603,49 @@ public class MainController {
         lblMensajeInstrumento.setText("Editando " + seleccionado.getCodigo());
     }
 
+    private Instrumento instrumentoFormulario(){
+        Cliente cliente = cmbSelCliente.getValue();
+
+        InstrumentoMapper.datos datos = new InstrumentoMapper.datos(txtCodigoRestauracion.getText(),
+                txtNombreInstrumento.getText(),
+                txtMarca.getText(),
+                txtAnioFabricacion.getText(),
+                spnGradoDeterioro.getValue(),
+                txtFechaIngreso.getValue(),
+                cliente == null ? null : cliente.getRut(),
+                cmbTipoInstrumento.getValue(),
+                cmbTipoEncordado.getValue() == null ? null : cmbTipoEncordado.getValue().getDescripcion(),
+                txtNumeroCuerdas.getText(),
+                cmbSistemaLlaves.getValue() == null ? null : cmbSistemaLlaves.getValue().getDescripcion(),
+                txtNumeroLlaves.getText(),
+                cmbTipoParche.getValue() == null ? null : cmbTipoParche.getValue().getDescripcion(),
+                txtDiametroParche.getText()
+        );
+
+        return InstrumentoMapper.construir(datos,instrumentoEnEdicion == null ? null : instrumentoEnEdicion.getCodigo(),
+                instrumentoEnEdicion == null ? null : instrumentoEnEdicion.getEstado(),
+                instrumentos);
+    }
+
+
+
     @FXML
     public void btnCalcularPresupuesto(ActionEvent actionEvent) {
         try {
-            Instrumento instrumento = construirInstrumentoDesdeFormulario();
+            Instrumento instrumento = instrumentoFormulario();
             int costo = instrumento.calcularCostoRestauracion();
             lblCostoEstimado.setText(String.format("$ %,d CLP", costo));
             lblMensajeInstrumento.setText("Costo estimado para " + instrumento.getNombre());
         } catch (IllegalArgumentException e) {
             lblCostoEstimado.setText("-");
-            lblMensajeInstrumento.setText(mensajeError(e));
+            lblMensajeInstrumento.setText(InstrumentoMapper.mensajeError(e));
         }
     }
 
     public void btnLimpiarFormulario(ActionEvent actionEvent) {
-        txtCodigoRestauracion.clear();
+        instrumentoEnEdicion = null;
+        txtCodigoRestauracion.setText(InstrumentoMapper.generarCodigo(instrumentos));
+
         txtNombreInstrumento.clear();
         txtMarca.clear();
         txtAnioFabricacion.clear();
@@ -572,13 +666,15 @@ public class MainController {
         mostrarPanel(null);
     }
 
+
+
     @FXML
     public void btnGuardarInstrumento(ActionEvent actionEvent) {
         Instrumento instrumento;
         try {
-            instrumento = construirInstrumentoDesdeFormulario();
+            instrumento = instrumentoFormulario();
         } catch (IllegalArgumentException e) {
-            lblMensajeInstrumento.setText(mensajeError(e));
+            lblMensajeInstrumento.setText(InstrumentoMapper.mensajeError(e));
             return;
         }
 
@@ -603,7 +699,6 @@ public class MainController {
         }
 
         instrumentoEnEdicion = null;
-        txtCodigoRestauracion.setText(generarCodigo());
         aplicarFiltro();
         actualizarResumen();
         btnLimpiarFormulario(null);
@@ -630,100 +725,140 @@ public class MainController {
         aplicarFiltro();
     }
 
-    private String generarCodigo() {
-        int anio = LocalDate.now().getYear() % 100;
-        String prefijo = String.format("LDT-%02d-", anio);
 
-        int mayor = 0;
-        for (Instrumento i : instrumentos) {
-            String codigo = i.getCodigo();
-            if (codigo.startsWith(prefijo)) {
-                try {
-                    mayor = Math.max(mayor, Integer.parseInt(codigo.substring(prefijo.length())));
-                } catch (NumberFormatException ignored) {
 
-                }
-            }
+    //panel tres
+    @FXML
+    public void btnEliminarCliente(ActionEvent actionEvent) {
+        Cliente c = tblClientes.getSelectionModel().getSelectedItem();
+        if (c == null) {
+            lblMensajeCliente.setText("Selecciona un cliente de la tabla");
+            return;
         }
-        return prefijo + String.format("%04d", mayor + 1);
-    }
 
+        boolean tieneInstrumentos = instrumentos.stream()
+                .anyMatch(i -> i.getRutCliente().equals(c.getRut()));
+        if (tieneInstrumentos) {
+            lblMensajeCliente.setText("No se puede eliminar: el cliente tiene instrumentos asociados");
+            return;
+        }
 
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Eliminar cliente");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar a " + c.getNombre() + " (" + c.getRut() + ")?");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
 
-    //Validadores
-    private static int parseEntero(String valor, String campo) {
         try {
-            return Integer.parseInt(valor == null ? "" : valor.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El campo " + campo + " debe ser un número entero.");
+            clienteDao.eliminar(c);
+        } catch (PersistenciaException e) {
+            lblMensajeCliente.setText("No se pudo eliminar el cliente: " + e.getMessage());
+            return;
         }
+
+        clientes.remove(c);
+        lblMensajeCliente.setText("Cliente eliminado correctamente");
+        actualizarPanelClientes();
     }
 
-    private static String mensajeError(IllegalArgumentException e) {
-        return e.getMessage() == null ? "Revisa los datos ingresados." : e.getMessage();
+    @FXML
+    public void btnRegistrarNuevoCliente(ActionEvent actionEvent) {
+        btnAgregarCliente(actionEvent);
+
     }
 
-    private Instrumento construirInstrumentoDesdeFormulario() {
-        Cliente cliente = cmbSelCliente.getValue();
+    @FXML
+    public void btnLimpiarFiltros(ActionEvent actionEvent) {
+        tblClientes.getSelectionModel().clearSelection();
+        actualizarPanelClientes();
+    }
+
+    public void btnEliminarInstrumento(ActionEvent actionEvent) {
+        Instrumento i = tblGestionInstrumentos.getSelectionModel().getSelectedItem();
+        if (i == null) {
+            lblMensajeCliente1.setText("Selecciona un instrumento del historial");
+            return;
+        }
+        if (i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
+            lblMensajeCliente1.setText("No se puede eliminar un instrumento ya devuelto");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Eliminar instrumento");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar el instrumento " + i.getCodigo() + " - " + i.getNombre() + "?");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            dao.eliminar(i);
+        } catch (PersistenciaException e) {
+            lblMensajeCliente1.setText("No se pudo eliminar el instrumento: " + e.getMessage());
+            return;
+        }
+
+        instrumentos.remove(i);
+        
+        aplicarFiltro();
+        actualizarPanelClientes();
+        lblMensajeCliente1.setText("Instrumento eliminado correctamente");
+    }
+    @FXML
+    public void btnAvanzarEstado(ActionEvent actionEvent) {
+        avanzarEstadoInstrumento(tblGestionInstrumentos.getSelectionModel().getSelectedItem(), lblMensajeCliente1);
+    }
+
+    @FXML
+    private void actualizarPanelClientes() {
+        Cliente cliente = tblClientes.getSelectionModel().getSelectedItem();
+
+
         if (cliente == null) {
-            throw new IllegalArgumentException("Debes seleccionar un cliente.");
+            historial.setPredicate(i -> false);
+        } else {
+            historial.setPredicate(i -> i.getRutCliente().equals(cliente.getRut()));
         }
 
-        Instrumento.TipoInstrumento tipo = cmbTipoInstrumento.getValue();
-        if (tipo == null) {
-            throw new IllegalArgumentException("Debes seleccionar un tipo de instrumento.");
+
+        lblTotalClientes.setText("Total: " + clientes.size() + " clientes");
+
+
+        if (cliente == null) {
+            lblTituloHistorial.setText("HISTORIAL DE INSTRUMENTOS DE: ");
+            lblTotalPiezas.setText("Total Piezas: 0");
+            lblActivasTaller.setText("Activas en el taller: 0");
+            lblTotalInvertido.setText("Total Invertido: $0");
+
+            return;
         }
 
-        String codigo = instrumentoEnEdicion != null
-                ? instrumentoEnEdicion.getCodigo()
-                : txtCodigoRestauracion.getText().trim();
-        if (codigo.isEmpty()) {
-            codigo = generarCodigo();
-        }
-        codigo = Validaciones.validarCodigo(codigo);
 
-        String nombre = txtNombreInstrumento.getText();
-        String marca = txtMarca.getText();
-        int anio = parseEntero(txtAnioFabricacion.getText(), "año de fabricación");
-        int deterioro = spnGradoDeterioro.getValue();
+        lblTituloHistorial.setText("HISTORIAL DE INSTRUMENTOS DE: "
+                + cliente.getNombre() + " (" + cliente.getRut() + ")");
 
-        if (txtFechaIngreso.getValue() == null) {
-            throw new IllegalArgumentException("La fecha de ingreso es obligatoria.");
-        }
-        String fecha = Validaciones.SALIDA.format(txtFechaIngreso.getValue());
 
-        Instrumento instrumento;
-        switch (tipo) {
-            case CUERDA -> {
-                if (cmbTipoEncordado.getValue() == null) {
-                    throw new IllegalArgumentException("Debes seleccionar el tipo de encordado.");
-                }
-                int numCuerdas = parseEntero(txtNumeroCuerdas.getText(), "número de cuerdas");
-                instrumento = new CuerdaAntigua(codigo, nombre, marca, anio, deterioro, fecha,
-                        cliente.getRut(), cmbTipoEncordado.getValue().getDescripcion(), numCuerdas);
+        int activas = 0;
+        int invertido = 0;
+        for (Instrumento i : historial) {
+            if (!i.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
+                activas++;
+                invertido += i.calcularCostoRestauracion();
             }
-            case VIENTO -> {
-                if (cmbSistemaLlaves.getValue() == null) {
-                    throw new IllegalArgumentException("Debes seleccionar el sistema de llaves.");
-                }
-                int numLlaves = parseEntero(txtNumeroLlaves.getText(), "número de llaves");
-                instrumento = new VientoMadera(codigo, nombre, marca, anio, deterioro, fecha,
-                        cliente.getRut(), cmbSistemaLlaves.getValue().getDescripcion(), numLlaves);
-            }
-            case PERCUSION -> {
-                if (cmbTipoParche.getValue() == null) {
-                    throw new IllegalArgumentException("Debes seleccionar el tipo de parche.");
-                }
-                int diametro = parseEntero(txtDiametroParche.getText(), "diámetro");
-                instrumento = new PercusionAntigua(codigo, nombre, marca, anio, deterioro, fecha,
-                        cliente.getRut(), cmbTipoParche.getValue().getDescripcion(), diametro);
-            }
-            default -> throw new IllegalArgumentException("Tipo de instrumento no soportado.");
         }
 
-            if (instrumentoEnEdicion != null) {
-           instrumento.restaurarEstado(instrumentoEnEdicion.getEstado());
-        }
-        return instrumento;
+        lblTotalPiezas.setText("Total Piezas: " + historial.size());
+        lblActivasTaller.setText("Activas en el taller: " + activas);
+        lblTotalInvertido.setText(String.format("Total Invertido: $ %,d CLP", invertido));
+
+
     }
+
+
+
 }
+
+
