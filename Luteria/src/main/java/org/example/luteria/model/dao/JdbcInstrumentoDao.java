@@ -35,17 +35,17 @@ public class JdbcInstrumentoDao implements InstrumentoDao{
 
     @Override
     public List<Instrumento> obtenerTodos() throws PersistenciaException {
-        List<Instrumento> carreteras = new ArrayList<>();
+        List<Instrumento> instrumentos = new ArrayList<>();
         try(Connection conn = ConexionBDD.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_LISTAR);
             ResultSet rs = ps.executeQuery()) {
             while (rs.next()){
-                carreteras.add(mapear(rs));
+                instrumentos.add(mapear(rs));
             }
 
         }catch (SQLException e){
             throw new PersistenciaException("No se pudieron listar las carreteras: " + e.getMessage(), e);
         }
-        return carreteras;
+        return instrumentos;
     }
 
     @Override

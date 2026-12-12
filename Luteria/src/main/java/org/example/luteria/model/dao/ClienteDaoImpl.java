@@ -54,6 +54,7 @@ public class ClienteDaoImpl implements ClienteDao{
             ps.setString(3, cliente.getTelefono());
             ps.setString(4, cliente.getCorreo());
             ps.setString(5, cliente.getDireccion());
+            ps.setString(6, cliente.getRut());
             ps.executeUpdate();
         }catch (SQLException e){
             throw new PersistenciaException("Error: No fue posible actualizar la BDD de cliente: " + e.getMessage());

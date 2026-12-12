@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c06f340a-0d3e-4256-8ec5-eb009f376a72" name="Changes" comment="Merge remote-tracking branch 'origin/tom-new2'&#10;&#10;# Conflicts:&#10;#&#9;Luteria/src/main/java/module-info.java&#10;#&#9;Luteria/src/main/java/org/example/luteria/model/conexion/ConexionBD.java&#10;#&#9;Luteria/src/main/java/org/example/luteria/model/dao/PersistenciaException.java&#10;#&#9;Luteria/src/main/resources/db.properties">
+      <change beforePath="$PROJECT_DIR$/Luteria/src/main/java/org/example/luteria/model/dao/ClienteDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/Luteria/src/main/java/org/example/luteria/model/dao/ClienteDaoImpl.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Exception" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="stevens/modelo-datos" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;809stevens&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/tomcastillos-alt/luteria-tiempo-poo-examen.git&quot;,
+    &quot;accountId&quot;: &quot;107e0ca8-fb51-473a-ae69-06697a408ef9&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Luteria/src/main/java/org/example/luteria/model/model/Instrumento.java" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.1791534611467278E-69" />
+      <entry key="S2" value="2.56009355311504E-17" />
+      <entry key="S5" value="8.879644723153326E-7" />
+      <entry key="S10" value="0.0033722924017550453" />
+      <entry key="S30" value="0.9406035154733285" />
+      <entry key="S60" value="4.23873076306037" />
+      <entry key="M2" value="11.981670063074633" />
+      <entry key="M5" value="50.50117041354216" />
+      <entry key="M10" value="103.72417860201304" />
+      <entry key="M15" value="134.87882106620043" />
+      <entry key="M30" value="177.82393749291785" />
+      <entry key="H1" value="206.0529313275325" />
+      <entry key="H2" value="226.16751500126975" />
+      <entry key="H4" value="263.6160832473996" />
+      <entry key="D1" value="856.9925202328681" />
+      <entry key="W1" value="2154.8478129246914" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000003073579307" />
+      <entry key="S10" value="1.0006981701951088" />
+      <entry key="S30" value="1.1413639666263706" />
+      <entry key="S60" value="1.620858339542456" />
+      <entry key="M2" value="2.478904652980504" />
+      <entry key="M5" value="3.7931996677737763" />
+      <entry key="M10" value="4.727827907945818" />
+      <entry key="M15" value="5.43284495333966" />
+      <entry key="M30" value="7.3967261306053" />
+      <entry key="H1" value="9.907450481840598" />
+      <entry key="H2" value="13.480301357688003" />
+      <entry key="H4" value="29.361075614376876" />
+      <entry key="D1" value="389.74841969160934" />
+      <entry key="W1" value="1214.0257120494812" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="4.0097065699277594E-7" />
+      <entry key="MS500" value="0.05255602595335716" />
+      <entry key="S2" value="0.47880164034928685" />
+      <entry key="S5" value="0.7448398741868824" />
+      <entry key="S10" value="0.8670521549123599" />
+      <entry key="S30" value="2.0303108611899257" />
+      <entry key="S60" value="5.827408556700658" />
+      <entry key="M2" value="14.438994260428325" />
+      <entry key="M5" value="54.28131990376716" />
+      <entry key="M10" value="108.44310158688346" />
+      <entry key="M15" value="140.30420646461442" />
+      <entry key="M30" value="185.21459549111208" />
+      <entry key="H1" value="215.95578063982165" />
+      <entry key="H2" value="239.64452907003968" />
+      <entry key="H4" value="292.97374898931014" />
+      <entry key="D1" value="1246.7342090962736" />
+      <entry key="W1" value="3368.8708385021073" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N6Ymj95RavvUfbm0newDssSWNi" />
+  <component name="ProjectViewFrontendState">
+    <option name="autoscrollFromSource" value="true" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.Luteria [javafx:run].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;#20 on main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/limag/Documents/luteria-tienpo-poo-examen&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.JavaFX&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="Luteria [javafx:run]" type="MavenRunConfiguration" factoryName="Maven" nameIsGenerated="true">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="cmdOptions" />
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list>
+                <option value="javafx:run" />
+              </list>
+            </option>
+            <option name="multimoduleDir" />
+            <option name="pomFileName" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="projectsCmdOptionValues">
+              <list />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="$PROJECT_DIR$/Luteria" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
+    </configuration>
+    <configuration name="Luteria [javafx:run]" type="MavenRunConfiguration" factoryName="Maven" nameIsGenerated="true">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="cmdOptions" />
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list>
+                <option value="javafx:run" />
+              </list>
+            </option>
+            <option name="multimoduleDir" />
+            <option name="pomFileName" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="projectsCmdOptionValues">
+              <list />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="$PROJECT_DIR$/Luteria" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c06f340a-0d3e-4256-8ec5-eb009f376a72" name="Changes" comment="" />
+      <created>1796569144679</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796569144679</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/stevens/modelo-datos" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
