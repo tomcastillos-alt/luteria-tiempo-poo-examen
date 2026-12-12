@@ -101,6 +101,10 @@ public abstract class Instrumento implements Restaurable {
         this.estado = this.estado.validarEstado(nuevoEstado);
     }
 
+    public void cargarEstado(String estadoBd) {
+        this.estado = Validaciones.ConfigurarEstado.configurar(estadoBd);
+    }
+
     public String getRutCliente() {
         return rutCliente;
     }

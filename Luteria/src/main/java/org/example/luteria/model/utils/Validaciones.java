@@ -48,11 +48,11 @@ public class Validaciones {
     public static String validarTelefono(String telefono){
         validarTexto(telefono,"teléfono");
 
-        String tel = telefono.replaceAll("[\\s\\-()]","");
-        if (!tel.matches("\\d{10}")){
-            throw new IllegalArgumentException("el teléfono debe contener 10 dígitos");
+        String tel = telefono.replaceAll("[\\s\\-()+]","");
+        if (!tel.matches("\\d{11}")){
+            throw new IllegalArgumentException("el teléfono debe tener formato +569 seguido 8 dígitos");
         }
-        return tel;
+        return "+"+tel  ;
     }
 
     public static String validarRut(String rut){
@@ -60,7 +60,7 @@ public class Validaciones {
 
         String rutLimpio = rut.replaceAll("[.\\-\\s]", "").toUpperCase();
         if (!rutLimpio.matches("\\d{6,8}[0-9K]")){
-            throw new IllegalArgumentException("formato rut invalido");
+            throw new IllegalArgumentException("formato rut invalido ej(12345678-0)");
         }
         return rutLimpio;
     }
@@ -69,7 +69,7 @@ public class Validaciones {
         validarTexto(correo,"correo");
 
         if (!EMAIL.matcher(correo.trim()).matches()){
-            throw new IllegalArgumentException("correo invalido");
+            throw new IllegalArgumentException("correo invalido ej(ejemplo@gmail.com");
         }
     }
 
@@ -81,7 +81,7 @@ public class Validaciones {
             LocalDate fechaValido = LocalDate.parse(fechaLimpio,ENTRADA);
             return fechaValido.format(SALIDA);
         }catch (DateTimeParseException e){
-            throw new IllegalArgumentException("la fecha es invalida");
+            throw new IllegalArgumentException("la fecha es invalida debe ser (dd/mm/yyyy)");
         }
     }
 
