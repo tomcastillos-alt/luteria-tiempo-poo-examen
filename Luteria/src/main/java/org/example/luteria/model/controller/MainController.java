@@ -552,7 +552,7 @@ private void actualizarBotones(Instrumento b) {
             if (seleccionado == null) {
                 lblMensajeInstrumento.setText("Selecciona un instrumento de la tabla para editar.");
                 return;
-            }                                   // línea 555
+            }
             if (seleccionado.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion())) {
                 lblMensajeInstrumento.setText("No se puede editar un instrumento ya devuelto.");
                 return;
