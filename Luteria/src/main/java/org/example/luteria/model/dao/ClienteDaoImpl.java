@@ -66,7 +66,7 @@ public class ClienteDaoImpl implements ClienteDao{
         String sql = "DELETE FROM cliente WHERE rut_cli = ?";
         try(Connection con = ConexionBDD.getConnection();
         PreparedStatement ps = con.prepareStatement(sql)){
-            ps.setString(1, "rut_cli");
+            ps.setString(1, cliente.getRut());
             int filas = ps.executeUpdate();
             if (filas == 0){
                 throw new PersistenciaException("Error: No hay nada que eliminar");

@@ -21,6 +21,7 @@ import org.example.luteria.model.utils.InstrumentoMapper;
 import org.example.luteria.model.utils.Paths;
 import org.example.luteria.model.utils.Validaciones;
 
+
 import javax.swing.*;
 import java.io.IOException;
 import java.time.LocalDate;
@@ -266,6 +267,7 @@ public class MainController {
 
         spnGradoDeterioro.setValueFactory(factoryDeterioro);
 
+
         cmbFiltroTipo.getItems().setAll(Instrumento.TipoInstrumento.values());
         cmbFiltroTipo.getItems().add(null);
         cmbFiltroTipo.setConverter(new StringConverter<>() {
@@ -353,7 +355,7 @@ public class MainController {
         tblInstrumentos.getSelectionModel().selectedItemProperty().addListener((o, a, b) -> actualizarBotones(b));
     }
 
-    private void actualizarBotones(Instrumento b) {
+private void actualizarBotones(Instrumento b) {
         boolean hay = b != null;
         boolean ultimo = hay && b.getEstado().equals(Validaciones.ConfigurarEstado.DEVUELTO.getDescripcion());
         btnVerResumen.setDisable(!hay);
@@ -657,7 +659,6 @@ public class MainController {
     }
 
 
-
     @FXML
     public void btnGuardarInstrumento(ActionEvent actionEvent) {
         ejecutar(lblMensajeInstrumento,() ->{
@@ -704,7 +705,7 @@ public class MainController {
 
 
 
-    //panel tres
+//panel tres
     @FXML
     public void btnEliminarCliente(ActionEvent actionEvent) {
         ejecutar(lblMensajeCliente, () -> {
@@ -825,7 +826,7 @@ public class MainController {
 
         lblTotalPiezas.setText("Total Piezas: " + historial.size());
         lblActivasTaller.setText("Activas en el taller: " + activas);
-        lblTotalInvertido.setText(String.format("Total Invertido: $ %,d CLP", invertido));
+        lblTotalInvertido.setText("Total Invertido: $ " + String.format("%,d", invertido) + " CLP");
 
     }
 

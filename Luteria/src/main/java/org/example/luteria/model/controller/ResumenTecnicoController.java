@@ -49,6 +49,7 @@ public class ResumenTecnicoController {
         lblTelRT.setText(cliente != null ? cliente.getTelefono() : "");
     }
 
+    @FXML
     private void cerrar(){
         Stage stage = ((Stage) btnCerrarFicha.getScene().getWindow());
         stage.close();

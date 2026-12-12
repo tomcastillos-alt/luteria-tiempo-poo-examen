@@ -45,6 +45,8 @@ public class NuevoClienteController {
     private void initialize(){
         lblRegistroError.setVisible(false);
         lblRegistroError.setText("");
+        txtTelRegistro.setText("+569");
+        txtTelRegistro.positionCaret(txtTelRegistro.getText().length());
 
     }
 
